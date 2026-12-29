@@ -40,7 +40,7 @@ src/
 ├── app/[lang]/              layout (fonts, header, footer, skip link), home, login, about, demo, design-system
 ├── components/ui/           design system: Button, Container/Section, Field (TextField, SelectField, ChoiceChip,
 │                            CheckboxField), Tabs, Stepper, Tag, Alert
-├── components/site/         Header, Footer, Logo, LangSwitch, ProductMock, RoleTabs, ClinicFinder,
+├── components/site/         Header, Footer, Logo, LangSwitch, ProductMock, TryDemo, RoleTabs, ClinicFinder,
 │                            workflow/WorkflowScroll (pinned scroll story), workflow/StepVisual (one illustration per step)
 ├── components/demo/         DemoFlow (the multi-step form)
 ├── content/is.ts, en.ts     all copy; en.ts is typed against is.ts so a missing key is a type error
@@ -107,6 +107,15 @@ brief explicitly forbids invented stats.
 **Trade-off:** the page is less punchy until real proof arrives. The layout already has slots for it.
 
 ### Also worth knowing
+- **"Try it yourself" on the home page** ([`TryDemo`](src/components/site/TryDemo.tsx)): visitors book a free slot,
+  check the patient in and finish the visit, and an invoice plus a "claim sent to the health insurer" confirmation appear.
+  It's three clicks with no sign-up. It goes further than the founder's "show the real product": visitors *use* it, and
+  it shows the three things Sales says managers buy on (calendar, invoicing, claims). It's a small state machine
+  (`free → booked → checked → finishing → done`) in local state with fictional data. After each action focus moves to
+  the next action, so Enter, Enter, Enter completes it from the keyboard, and each change is announced in a polite live
+  region. The loading button uses `aria-disabled` rather than `disabled`, so focus isn't lost. On mobile the calendar
+  comes before the step list, so the first click is close. It ends with *Book a demo*.
+  Trade-off: it's a simplified story, not the real UI, so it's labelled illustrative.
 - **Motion is mostly CSS** (`globals.css` keyframes): one orchestrated load moment in the hero (headline settles in
   weight, calendar fills, claim toast appears), and motion that answers an action (tabs cross-fade, stepper line fills,
   FAQ icon rotates, success tick draws).
@@ -214,3 +223,4 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 | 20:40–20:55 | Scroll-pinned workflow section with Motion and step illustrations, verified at 1440px and 390px |
 | 20:55–21:10 | Extended palette (sky, sun) per audience, clinic tool illustrations, design system update |
 | 21:10–21:20 | About and team page (story and team merged), linked from header, footer and home |
+| Next session | "Try it yourself" interactive demo on the home page, checked by keyboard at 1440px and 390px |

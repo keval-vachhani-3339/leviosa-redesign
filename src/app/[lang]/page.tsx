@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { ProductMock } from "@/components/site/ProductMock";
 import { RoleTabs } from "@/components/site/RoleTabs";
+import { TryDemo } from "@/components/site/TryDemo";
 import { WorkflowScroll } from "@/components/site/workflow/WorkflowScroll";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
@@ -58,6 +59,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </ButtonLink>
         </Container>
       </div>
+
+      {/* Try it yourself: three clicks through booking, check-in and invoicing */}
+      <Section id="try" labelledBy="try-title" className="bg-paper">
+        <Container>
+          <TryDemo dict={dict} lang={lang} />
+        </Container>
+      </Section>
 
       <Section id="solution" labelledBy="solution-title">
         <Container>
