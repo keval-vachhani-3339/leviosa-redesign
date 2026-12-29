@@ -80,7 +80,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <ol className="relative mt-12 grid gap-6 lg:grid-cols-7 lg:gap-4">
             <span aria-hidden="true" className="absolute top-5 bottom-5 left-5 w-0.5 bg-line lg:top-5 lg:right-[7%] lg:bottom-auto lg:left-[7%] lg:h-0.5 lg:w-auto" />
             {dict.flow.steps.map((step, i) => (
-              <li key={step.title} className="group relative grid grid-cols-[2.5rem_1fr] gap-4 lg:grid-cols-1 lg:gap-3">
+              <li key={step.title} className="group relative grid content-start grid-cols-[2.5rem_1fr] gap-4 lg:grid-cols-1 lg:gap-3">
                 <span className="relative grid size-10 place-items-center rounded-full bg-white font-display text-lg font-semibold text-brand ring-2 ring-line transition-[background-color,color,box-shadow] duration-(--duration-base) group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
                   {i + 1}
                 </span>

@@ -12,7 +12,7 @@ export function ProductMock({ dict }: { dict: Dict }) {
   return (
     <figure className="relative" aria-label={`${m.label}. ${dict.common.illustrative}`}>
       {/* Mint brand shape behind the window: the logo mark, enlarged */}
-      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute -top-8 -right-6 -z-10 w-48 sm:w-64">
+      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute -bottom-14 -left-12 -z-10 w-56 sm:w-72">
         <path d="M40 30v110h120" fill="none" stroke="var(--color-mint)" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="anim-draw" />
       </svg>
 

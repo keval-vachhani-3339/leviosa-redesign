@@ -41,7 +41,7 @@ export function Tabs({ items, label, className }: { items: TabItem[]; label: str
       <div
         role="tablist"
         aria-label={label}
-        className="flex gap-1 overflow-x-auto rounded-pill bg-paper p-1 ring-1 ring-line [scrollbar-width:none]"
+        className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-pill bg-paper p-1 ring-1 ring-line [scrollbar-width:none]"
       >
         {items.map((item, i) => (
           <button
