@@ -16,6 +16,10 @@ export function ProductMock({ dict }: { dict: Dict }) {
         <path d="M40 30v110h120" fill="none" stroke="var(--color-mint)" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className="anim-draw" />
       </svg>
 
+      <figcaption className="mb-3 flex">
+        <Tag tone="notice">{dict.common.illustrative}</Tag>
+      </figcaption>
+
       <div className="overflow-hidden rounded-card bg-white shadow-[0_30px_60px_-30px_rgb(55_10_158/0.45),0_0_0_1px_var(--color-line)]">
         <div className="flex items-center gap-2 border-b border-line bg-paper px-4 py-2.5">
           <span aria-hidden="true" className="flex gap-1.5">
@@ -65,9 +69,6 @@ export function ProductMock({ dict }: { dict: Dict }) {
         </p>
       </div>
 
-      <figcaption className="mt-10 flex justify-end">
-        <Tag tone="notice">{dict.common.illustrative}</Tag>
-      </figcaption>
     </figure>
   );
 }

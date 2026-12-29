@@ -28,13 +28,12 @@ export function DemoFlow({ dict, lang }: { dict: Dict; lang: Locale }) {
   const [errors, setErrors] = useState<DemoErrors>({});
   const [status, setStatus] = useState<Status>("editing");
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
-
+  // Move focus to the new heading only when the step or outcome actually changes (not on first load).
+  const shown = useRef(`${step}-${status}`);
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    const key = `${step}-${status}`;
+    if (key === shown.current || status === "submitting" || status === "error") return;
+    shown.current = key;
     headingRef.current?.focus();
   }, [step, status]);
 
