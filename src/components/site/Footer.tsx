@@ -23,7 +23,7 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
     {
       title: dict.footer.company,
       links: [
-        { href: `/${lang}#about`, label: dict.nav.about },
+        { href: `/${lang}/about`, label: dict.nav.about },
         { href: `/${lang}/design-system`, label: dict.footer.designSystem },
         { href: "mailto:info@leviosa.is", label: "info@leviosa.is" },
       ],

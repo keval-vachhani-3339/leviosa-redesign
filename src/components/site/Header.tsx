@@ -33,7 +33,7 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
   const nav = [
     { href: `/${lang}#solution`, label: dict.nav.solution },
     { href: `/${lang}#workflow`, label: dict.nav.workflow },
-    { href: `/${lang}#about`, label: dict.nav.about },
+    { href: `/${lang}/about`, label: dict.nav.about },
   ];
   const close = () => setOpen(false);
 

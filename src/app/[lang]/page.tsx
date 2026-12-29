@@ -97,6 +97,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </h2>
             <p className="mt-5 max-w-[36rem] text-lg leading-relaxed">{dict.about.body}</p>
             <p className="mt-3 text-sm text-muted">{dict.about.source}</p>
+            <ButtonLink href={`/${lang}/about`} variant="secondary" className="mt-8">
+              {dict.aboutPage.homeLink}
+            </ButtonLink>
           </div>
           <div className="flex flex-col gap-6">
             <figure className="rounded-card border-2 border-dashed border-line p-6 sm:p-8">

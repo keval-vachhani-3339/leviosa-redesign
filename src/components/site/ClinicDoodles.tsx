@@ -130,6 +130,5 @@ export const doodleSets: Record<"hero" | "band" | "cta" | "page", Doodle[]> = {
     { icon: "stethoscope", top: "4%", right: "4%", size: 130, rotate: 10, tone: "text-brand/15", desktopOnly: true },
     { icon: "plaster", top: "30%", right: "30%", size: 54, rotate: -15, tone: "text-sun", desktopOnly: true },
     { icon: "thermometer", bottom: "8%", right: "6%", size: 80, rotate: 12, tone: "text-sky/70", desktopOnly: true },
-    { icon: "pulse", bottom: "3%", left: "2%", size: 140, tone: "text-mint-ink/30" },
   ],
 };

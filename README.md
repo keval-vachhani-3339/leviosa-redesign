@@ -1,7 +1,7 @@
 # Leviosa website redesign: UX Developer assessment
 
 A working redesign of part of [leviosa.is](https://www.leviosa.is): the home page, a log-in and patient help page,
-a three-step *Request a demo* flow and a design system page. Icelandic first (`/is`), English second (`/en`).
+an About and team page, a three-step *Request a demo* flow and a design system page. Icelandic first (`/is`), English second (`/en`).
 
 - **Audit:** [`docs/AUDIT.md`](docs/AUDIT.md)
 - **Sitemap and IA:** [`docs/INFORMATION-ARCHITECTURE.md`](docs/INFORMATION-ARCHITECTURE.md)
@@ -22,6 +22,7 @@ npm run lint
 | --- | --- |
 | Home | `/is`, `/en` |
 | Log in and patient help (additional page) | `/is/login` |
+| About and team (story and team merged) | `/is/about` |
 | Request a demo | `/is/demo` |
 | Design system | `/is/design-system` |
 
@@ -36,7 +37,7 @@ scroll-driven workflow section only. No UI kit, no i18n library.
 
 ```
 src/
-├── app/[lang]/              layout (fonts, header, footer, skip link), home, login, demo, design-system
+├── app/[lang]/              layout (fonts, header, footer, skip link), home, login, about, demo, design-system
 ├── components/ui/           design system: Button, Container/Section, Field (TextField, SelectField, ChoiceChip,
 │                            CheckboxField), Tabs, Stepper, Tag, Alert
 ├── components/site/         Header, Footer, Logo, LangSwitch, ProductMock, RoleTabs, ClinicFinder,
@@ -175,7 +176,11 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 
 ## 6. Known limitations and unfinished work
 
-- Only Home, Log in, Demo and the Design system are built. Product, switching, security and about pages are in the sitemap only.
+- Built: Home, Log in, About and team, Demo and the Design system. Product, switching and security pages are in the sitemap only.
+- **About and team** (`src/app/[lang]/about/page.tsx`) merges leviosa.is `/story` and `/team` into one page, as the IA
+  proposes: facts, a 4-step story, and team cards. Bios and facts are taken from the current site, nothing added.
+  Photos are initials avatars marked *Placeholder* until official photos are supplied (I didn't copy images from
+  leviosa.is), and the LinkedIn links from the current cards are left out until their URLs are confirmed.
 - **Routes use English slugs** (`/is/login`); a full build would localise them (`/is/innskraning`).
 - **The patient portal URL and the clinic subdomain rule are placeholders or assumptions** to confirm with Leviosa.
 - The product preview is illustrative, not the real UI.
@@ -208,3 +213,4 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 | 20:30–20:40 | Production build, responsive checks, polish |
 | 20:40–20:55 | Scroll-pinned workflow section with Motion and step illustrations, verified at 1440px and 390px |
 | 20:55–21:10 | Extended palette (sky, sun) per audience, clinic tool illustrations, design system update |
+| 21:10–21:20 | About and team page (story and team merged), linked from header, footer and home |

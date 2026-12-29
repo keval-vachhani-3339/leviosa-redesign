@@ -25,7 +25,7 @@ Icelandic is the default at `/is`; every page is mirrored under `/en`.
 ├── /fyrir-stofur            By role: managers, reception, clinicians      (tabs on Home today)
 ├── /skipta-um-kerfi         Switching to Leviosa: the 2026 mandate, data migration, onboarding
 ├── /oryggi                  Security and data protection (verified content only)
-├── /um-okkur                Story and team (merges /story and /team)
+├── /um-okkur                Story and team (merges /story and /team)       ✅ built (/is/about)
 │   └── /frettir             Press (from the current home page)
 ├── /boka-kynningu           Request a demo, 3 steps                        ✅ built (/is/demo)
 ├── /innskraning             Log in hub: clinic staff and patients          ✅ built (/is/login)
