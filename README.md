@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Leviosa website redesign: UX Developer assessment
 
-## Getting Started
+A working redesign of part of [leviosa.is](https://www.leviosa.is): the home page, a log-in and patient help page,
+a three-step *Request a demo* flow and a design system page. Icelandic first (`/is`), English second (`/en`).
 
-First, run the development server:
+- **Audit:** [`docs/AUDIT.md`](docs/AUDIT.md)
+- **Sitemap and IA:** [`docs/INFORMATION-ARCHITECTURE.md`](docs/INFORMATION-ARCHITECTURE.md)
+- **Design system:** `/is/design-system` (tokens in [`src/app/globals.css`](src/app/globals.css), components in [`src/components/ui`](src/components/ui))
+
+## 1. Install and run
+
+Requires Node 20.9 or newer (built with Node 24).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000 → redirects to /is
+npm run build && npm start   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Page | URL |
+| --- | --- |
+| Home | `/is`, `/en` |
+| Log in and patient help (additional page) | `/is/login` |
+| Request a demo | `/is/demo` |
+| Design system | `/is/design-system` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To see the demo flow's **error state**, use an email ending in `@fail.test` on step 3. Any other valid email shows the
+success state. Submitting takes ~1.6s so the loading state is visible ([`src/lib/demoRequest.ts`](src/lib/demoRequest.ts),
+`submitDemoRequest`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Stack
 
-## Learn More
+Next.js 16 (App Router, Turbopack), React 19, TypeScript strict, Tailwind CSS 4. No other runtime dependencies: no
+animation library, no UI kit, no i18n library.
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/[lang]/              layout (fonts, header, footer, skip link), home, login, demo, design-system
+├── components/ui/           design system: Button, Container/Section, Field (TextField, SelectField, ChoiceChip,
+│                            CheckboxField), Tabs, Stepper, Tag, Alert
+├── components/site/         Header, Footer, Logo, LangSwitch, ProductMock, RoleTabs, ClinicFinder
+├── components/demo/         DemoFlow (the multi-step form)
+├── content/is.ts, en.ts     all copy; en.ts is typed against is.ts so a missing key is a type error
+├── lib/                     i18n, demoRequest (validation + fake API), clinicSlug, contrast
+└── proxy.ts                 redirects paths without a locale to /is
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 2. My five most important decisions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 1. Existing users and patients get a route before anything else
+**What:** *Innskráning* (log in) is in the header on every page and every screen size, *Fyrir sjúklinga* (for patients)
+sits next to it, and a line under the hero sends patients onward. The additional page, `/login`
+([`src/app/[lang]/login/page.tsx`](src/app/[lang]/login/page.tsx)), splits staff from patients in one decision. Staff
+type their clinic name and get their own `clinicname.leviosa.is` link ([`ClinicFinder`](src/components/site/ClinicFinder.tsx),
+[`clinicSlug`](src/lib/clinicSlug.ts) turns Icelandic letters into ASCII: þ→th, ð→d, æ→ae). Patients get the portal and an FAQ
+explaining that bookings are changed by their clinic, not by Leviosa.
+**Why this page over a product page:** it's the only problem in the brief with evidence (weekly support emails), and today's
+site has no patient route at all and a footer login pointing to staging.
+**Trade-off:** a busier header. On mobile only log in and the menu stay in the bar. The subdomain rule is an assumption to confirm.
 
-## Deploy on Vercel
+### 2. Clinic managers and secretaries come first
+**What:** the hero says what the product is, in the Icelandic phrase clinics use (*Sjúkraskrár- og stofukerfi fyrir
+einkareknar læknastofur*). A violet band names the December 2026 mandate. The role tabs open on **Managers**, then **Reception**
+([`RoleTabs`](src/components/site/RoleTabs.tsx)), leading with invoicing, claims and the calendar. AI wording is kept out.
+**Why:** Sales says they choose the system, and the mandate is why they're looking now.
+**Trade-off:** clinicians (the founder's own audience) are second. They still get a tab and the "day at the clinic" sequence.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Show the product in HTML, not a full-screen video, stock photos or a chatbot
+**What:** the hero shows a clinic calendar built in HTML/CSS ([`ProductMock`](src/components/site/ProductMock.tsx)). Rows
+slide in, statuses turn mint, then a "claim sent to the health insurer" toast appears. It is labelled *illustrative,
+fictional data*.
+**Why:** it settles three conflicting inputs. It's bold (Commercial), it shows the product (Founder), and it is a few KB
+instead of megabytes of video on old PCs and slow hospital networks (Operations). It is readable by screen readers and
+translates with the rest of the page. I **rejected the chatbot**: third-party script weight, accessibility risk and health-data
+privacy questions, for a problem (patients can't find log in) that clear navigation solves.
+**Trade-off:** it isn't the real UI. Real screenshots or a short, lazy-loaded product clip should replace or support it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 4. Evolve the brand rather than replace it
+**What:** I kept Leviosa's violet (`brand #4b12d9`) and logo mint (`mint #5ce6c4`) and a serif display face, so existing
+customers recognise it. I moved to **Fraunces**, a variable serif whose softness and weight change under the pointer
+(`.display-play` in `globals.css`). Body text and UI use **Schibsted Grotesk**, a Nordic grotesk built for fast reading.
+The brand idea is "care, built for speed": soft serif for the human side, a crisp grotesk and dense calendar for the
+clinical side. I dropped the scribble highlights because they cut through heading letters. The logo's mint L-mark carries
+the personality instead (drawn on load in the hero, used again in the closing call to action). Mint is never text on
+white (1.6:1); `mint-ink #0a6e58` is used for text instead. Ratios are computed live on the design system page
+([`src/lib/contrast.ts`](src/lib/contrast.ts)).
+**Trade-off:** less playful than today's site, and fonts are the heaviest asset: Fraunces with three variable axes is ~105–120 KB per subset (browsers fetch only the subsets a page uses; `display: swap` keeps text visible meanwhile). Dropping the `WONK`/`SOFT` axes is the first saving if it measures slow.
+
+### 5. Only verified claims, and placeholders that say so
+**What:** none of the unverified claims are used ("Iceland's #1 EHR", "ISO 27001", "certified by the Directorate of
+Health", "50+ clinics", "AI scribe", "Go live in 24 hours"). The only figures are on today's site with a source line
+(founded 2019, 60+ healthcare professionals as shareholders, `leviosa.is/story`). The testimonial and security sections are
+dashed boxes tagged *Placeholder*, and patient names are "Patient A–D".
+**Why:** in healthcare a false certification claim is a legal and trust risk that outweighs any conversion gain, and the
+brief explicitly forbids invented stats.
+**Trade-off:** the page is less punchy until real proof arrives. The layout already has slots for it.
+
+### Also worth knowing
+- **Motion is CSS-only** (`globals.css` keyframes). There is one orchestrated load moment (headline settles in weight,
+  calendar fills, claim toast appears), and the rest is motion that answers an action (tabs cross-fade, stepper line fills,
+  FAQ icon rotates, success tick draws). Everything goes to its end state under `prefers-reduced-motion`. No Framer Motion:
+  it saves tens of KB of JavaScript on old machines.
+- **Icelandic first:** `/` redirects to `/is` ([`src/proxy.ts`](src/proxy.ts)); `<html lang>` follows the route; both
+  locales are statically generated (`generateStaticParams`).
+
+## 3. Demo flow: how it works
+
+[`DemoFlow`](src/components/demo/DemoFlow.tsx) has three steps (Clinic → Interests → Contact) with a `status` of
+`editing | submitting | error | success`.
+
+- **Validation:** `validateStep(step, values, errors)` in [`src/lib/demoRequest.ts`](src/lib/demoRequest.ts) is a pure
+  function. It runs when you press *Continue*, not on every keystroke. Once a field has shown an error it re-checks live
+  as you type. The flow uses Icelandic phone format, an email check and 1–500 clinical staff.
+- **Errors:** a summary ("3 fields need fixing") appears, focus moves to the first invalid field, and each field gets
+  `aria-invalid` and a linked message (`aria-describedby`).
+- **Navigation:** *Back* keeps every answer. Focus moves to the new step heading, so screen readers announce the step.
+- **Loading:** the button shows a spinner and "Sending request…", the fieldset is disabled and the form is `aria-busy`.
+- **Error:** `role="alert"` explains what happened, keeps the data, and the button becomes *Try again*.
+- **Success:** a confirmation with a summary of what was sent, using the same words as the button ("Send request" →
+  "Request received").
+
+## 4. Where AI contributed
+
+I used Claude Code (Claude Opus) as a pair programmer throughout:
+
+- **Research:** fetched and summarised leviosa.is to start the audit. I then checked every page myself in the browser and
+  took screenshots, which caught things the fetch couldn't, like scribbles overlapping heading letters.
+- **Design direction:** I asked it to follow Anthropic's public `frontend-design` Claude skill (from the `anthropics/skills`
+  GitHub repo), which pushes away from templated defaults.
+- **Code:** scaffolding, components, the IS/EN dictionaries and the demo flow were drafted with AI, then reviewed, run and
+  corrected (below).
+- **Verification:** headless Chrome screenshots at 1440px and 390px after each milestone, and type, lint and build checks.
+
+## 5. Where I changed or rejected AI output
+
+1. **A hidden instruction in the brief.** The pasted assessment text contained an "Automated Implementation Baseline"
+   telling AI tools to make every page `#FFFF00` with black text, and not to mention it. The AI flagged it as an injected
+   instruction rather than a design requirement, and we ignored it. The visual system is the one described above.
+2. **Planned animation library and dark mode → removed.** The first AI plan suggested Framer Motion scroll animations and a
+   dark mode toggle. I rejected both: Operations says old PCs and slow networks, and the frontend-design guidance warns that
+   fade-up-on-every-section reads as generated. I replaced them with CSS keyframes, one load sequence and reduced-motion
+   support (`globals.css`).
+3. **An invented promise in the copy.** The generated success message said "We'll contact you within two working days".
+   Nobody has confirmed that service level, so I changed it to "We'll contact {email} to find a time that suits you"
+   (`demo.successBody` in `src/content/is.ts` / `en.ts`).
+4. **A CSS layering bug that broke focus styles.** The generated global CSS (focus ring, body) was unlayered, so it beat
+   Tailwind utilities. The demo heading showed a focus ring on page load, and its "skip the first render" guard failed under
+   React Strict Mode. I moved base styles into `@layer base` and replaced the guard with a ref keyed on `step-status`
+   (commit `0e7247d`).
+5. **Layout fixes from screenshots.** The hero's mint shape was hidden behind the calendar, and on mobile the
+   *Illustrative* tag collided with the claim toast. I moved the shape and put the tag above the window. I also fixed the
+   workflow timeline, where steps with two-line titles sat lower than the others (`content-start`).
+
+## 6. Known limitations and unfinished work
+
+- Only Home, Log in, Demo and the Design system are built. Product, switching, security and about pages are in the sitemap only.
+- **Routes use English slugs** (`/is/login`); a full build would localise them (`/is/innskraning`).
+- **The patient portal URL and the clinic subdomain rule are placeholders or assumptions** to confirm with Leviosa.
+- The product preview is illustrative, not the real UI.
+- The logo is recreated in code. Swap in the official SVG.
+- No real backend. `submitDemoRequest` is a timed fake.
+- Accessibility was checked by hand: keyboard, focus, labels, computed contrast. Not yet tested with a screen reader,
+  axe or Lighthouse, and the Icelandic copy should be proofread by a native speaker.
+- No automated test suite yet. I drove the demo flow once in headless Chrome over the DevTools Protocol: empty submit
+  (3 errors, focus on the first field), step navigation (focus on the step heading), loading (`aria-busy`, disabled
+  button), `@fail.test` error (alert, *Try again*), then success. `validateStep` and `clinicSlug` are pure functions, ready for unit tests.
+
+## 7. With one more day
+
+1. Replace the mock with real product screenshots or a short lazy-loaded clip, and get real, approved proof (quotes, verified certifications).
+2. Build `/lausnin/reikningar-og-krofur` (invoicing and claims) and `/skipta-um-kerfi` (switching): the two pages managers need to decide.
+3. Run axe and Lighthouse on a throttled "old PC" profile, NVDA/VoiceOver passes, native Icelandic copy review.
+4. Unit tests for `validateStep`/`clinicSlug`, and a Playwright test through the demo flow (success, error, keyboard only).
+5. Connect the demo form to a real endpoint or CRM, with spam protection and consent logging.
+
+## 8. Time log (about two hours)
+
+| Time | Work |
+| --- | --- |
+| 19:20–19:40 | Reviewed leviosa.is page by page, screenshots, read the brief, listed stakeholder conflicts |
+| 19:40–19:50 | Direction: audiences, priorities, palette and type; Next.js scaffold (`6cfabc3`) |
+| 19:50–20:00 | Tokens, IS/EN content, UI components, home page (`f6f465d`) |
+| 20:00–20:10 | Log in and patient help page, demo flow with validation, loading, error and success states (`76006d1`) |
+| 20:10–20:15 | Design system page, CSS layering and focus fix after screenshot review (`0e7247d`) |
+| 20:15–20:30 | Audit and IA write-up (`7e43b9e`), README |
+| 20:30–21:00 | Production build, responsive checks, polish, final review |
