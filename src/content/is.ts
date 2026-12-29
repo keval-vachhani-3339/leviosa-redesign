@@ -17,8 +17,6 @@ export const is = {
     placeholder: "Staðgengill: efni í vinnslu",
     language: "Tungumál",
     otherLang: "English",
-    pauseMotion: "Stöðva hreyfingu",
-    playMotion: "Spila hreyfingu",
   },
   nav: {
     solution: "Lausnin",

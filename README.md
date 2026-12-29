@@ -107,11 +107,8 @@ brief explicitly forbids invented stats.
 **Trade-off:** the page is less punchy until real proof arrives. The layout already has slots for it.
 
 ### Also worth knowing
-- **Pause animation button** ([`MotionToggle`](src/components/site/MotionToggle.tsx)), bottom-right on every page.
-  The drifting clinic tools and pulsing hints loop for more than 5 seconds, and WCAG 2.2.2 asks for a way to pause that.
-  The button sets `data-motion="off"` on `<html>`, CSS pauses those animations, and the choice is remembered in
-  localStorage (read with `useSyncExternalStore`, so there's no hydration mismatch). I also fixed the reduced-motion
-  rule: looping animations now stop (`animation-iteration-count: 1`) instead of flickering at 1ms.
+- **Reduced motion:** looping animations (drifting clinic tools, pulsing hints) stop under `prefers-reduced-motion`
+  (`animation-iteration-count: 1`) instead of flickering at 1ms.
 - I tried a full-page "heartbeat" background (breathing glows and a travelling ECG line) and removed it after
   review. It crossed headings and form fields, competed with the content, and added constant motion on every screen.
 - **"Try it yourself" on the home page** ([`TryDemo`](src/components/site/TryDemo.tsx)): visitors book a free slot,
@@ -136,6 +133,10 @@ brief explicitly forbids invented stats.
   screen readers don't hear the steps twice. `LazyMotion` + `domAnimation` + `m` keep the Motion bundle small.
   Trade-off: a long pinned section costs scroll distance and some JS. Worth it here, because this sequence is the
   clearest explanation of the product.
+- **Known gap, WCAG 2.2.2 (Pause, Stop, Hide):** the drifting clinic tools loop for more than 5 seconds with no on-page
+  pause control. I tried a floating Pause animation button and removed it, because it added clutter on every screen.
+  Visitors who set reduced motion in their system get no movement. A full build should add a pause control in the
+  footer, or limit the drift to a few cycles.
 - The step illustrations are product UI drawn in code, not photos: the founder asked for no stock imagery, and they cost
   a few hundred bytes.
 - **Icelandic first:** `/` redirects to `/is` ([`src/proxy.ts`](src/proxy.ts)); `<html lang>` follows the route; both

@@ -3,7 +3,6 @@ import { Fraunces, Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
-import { MotionToggle } from "@/components/site/MotionToggle";
 import { getDict, hasLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -56,7 +55,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
           {children}
         </main>
         <Footer lang={lang} dict={dict} />
-        <MotionToggle dict={dict} />
       </body>
     </html>
   );
