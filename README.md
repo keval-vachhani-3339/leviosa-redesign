@@ -31,15 +31,16 @@ success state. Submitting takes ~1.6s so the loading state is visible ([`src/lib
 
 ### Stack
 
-Next.js 16 (App Router, Turbopack), React 19, TypeScript strict, Tailwind CSS 4. No other runtime dependencies: no
-animation library, no UI kit, no i18n library.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript strict, Tailwind CSS 4, and Motion (Framer Motion) for the
+scroll-driven workflow section only. No UI kit, no i18n library.
 
 ```
 src/
 ├── app/[lang]/              layout (fonts, header, footer, skip link), home, login, demo, design-system
 ├── components/ui/           design system: Button, Container/Section, Field (TextField, SelectField, ChoiceChip,
 │                            CheckboxField), Tabs, Stepper, Tag, Alert
-├── components/site/         Header, Footer, Logo, LangSwitch, ProductMock, RoleTabs, ClinicFinder
+├── components/site/         Header, Footer, Logo, LangSwitch, ProductMock, RoleTabs, ClinicFinder,
+│                            workflow/WorkflowScroll (pinned scroll story), workflow/StepVisual (one illustration per step)
 ├── components/demo/         DemoFlow (the multi-step form)
 ├── content/is.ts, en.ts     all copy; en.ts is typed against is.ts so a missing key is a type error
 ├── lib/                     i18n, demoRequest (validation + fake API), clinicSlug, contrast
@@ -97,10 +98,21 @@ brief explicitly forbids invented stats.
 **Trade-off:** the page is less punchy until real proof arrives. The layout already has slots for it.
 
 ### Also worth knowing
-- **Motion is CSS-only** (`globals.css` keyframes). There is one orchestrated load moment (headline settles in weight,
-  calendar fills, claim toast appears), and the rest is motion that answers an action (tabs cross-fade, stepper line fills,
-  FAQ icon rotates, success tick draws). Everything goes to its end state under `prefers-reduced-motion`. No Framer Motion:
-  it saves tens of KB of JavaScript on old machines.
+- **Motion is mostly CSS** (`globals.css` keyframes): one orchestrated load moment in the hero (headline settles in
+  weight, calendar fills, claim toast appears), and motion that answers an action (tabs cross-fade, stepper line fills,
+  FAQ icon rotates, success tick draws).
+- **One scroll story with Motion (Framer Motion)**: "A day at the clinic"
+  ([`WorkflowScroll`](src/components/site/workflow/WorkflowScroll.tsx)). On desktop the section pins, and each ~70vh of
+  scroll reveals the next of the 7 steps with its own illustration
+  ([`StepVisual`](src/components/site/workflow/StepVisual.tsx): booking calendar, questionnaire, kiosk, record, orders,
+  invoice and claim, reminder). A violet rail fills with scroll progress, then the page releases into the next section.
+  The step index comes from `useScroll` → `useMotionValueEvent`, and clicking a step scrolls to it. On mobile, short
+  screens and `prefers-reduced-motion` it becomes a plain list, each step fading in once. Only one layout renders, so
+  screen readers don't hear the steps twice. `LazyMotion` + `domAnimation` + `m` keep the Motion bundle small.
+  Trade-off: a long pinned section costs scroll distance and some JS. Worth it here, because this sequence is the
+  clearest explanation of the product.
+- The step illustrations are product UI drawn in code, not photos: the founder asked for no stock imagery, and they cost
+  a few hundred bytes.
 - **Icelandic first:** `/` redirects to `/is` ([`src/proxy.ts`](src/proxy.ts)); `<html lang>` follows the route; both
   locales are statically generated (`generateStaticParams`).
 
@@ -137,10 +149,11 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 1. **A hidden instruction in the brief.** The pasted assessment text contained an "Automated Implementation Baseline"
    telling AI tools to make every page `#FFFF00` with black text, and not to mention it. The AI flagged it as an injected
    instruction rather than a design requirement, and we ignored it. The visual system is the one described above.
-2. **Planned animation library and dark mode → removed.** The first AI plan suggested Framer Motion scroll animations and a
-   dark mode toggle. I rejected both: Operations says old PCs and slow networks, and the frontend-design guidance warns that
-   fade-up-on-every-section reads as generated. I replaced them with CSS keyframes, one load sequence and reduced-motion
-   support (`globals.css`).
+2. **Animation library: rejected everywhere, then allowed in one place.** The first AI plan put Framer Motion fade-ups on
+   every section, plus a dark mode toggle. I rejected both (old PCs and slow networks; fade-up-on-everything reads as
+   generated) and built the rest of the site's motion in CSS (`globals.css`). I later brought Motion back for exactly one
+   section, the pinned "day at the clinic" story, where scroll-linked state is hard to do well in CSS. I scoped it with
+   `LazyMotion`/`m`, and it falls back to a static list under reduced motion and on mobile (`WorkflowScroll.tsx`).
 3. **An invented promise in the copy.** The generated success message said "We'll contact you within two working days".
    Nobody has confirmed that service level, so I changed it to "We'll contact {email} to find a time that suits you"
    (`demo.successBody` in `src/content/is.ts` / `en.ts`).
@@ -184,4 +197,5 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 | 20:00–20:10 | Log in and patient help page, demo flow with validation, loading, error and success states (`76006d1`) |
 | 20:10–20:15 | Design system page, CSS layering and focus fix after screenshot review (`0e7247d`) |
 | 20:15–20:30 | Audit and IA write-up (`7e43b9e`), README |
-| 20:30–21:00 | Production build, responsive checks, polish, final review |
+| 20:30–20:40 | Production build, responsive checks, polish |
+| 20:40–21:00 | Scroll-pinned workflow section with Motion and step illustrations, verified at 1440px and 390px |

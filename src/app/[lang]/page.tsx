@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductMock } from "@/components/site/ProductMock";
 import { RoleTabs } from "@/components/site/RoleTabs";
+import { WorkflowScroll } from "@/components/site/workflow/WorkflowScroll";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { Tag } from "@/components/ui/Tag";
@@ -67,32 +68,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Container>
       </Section>
 
-      <Section id="workflow" labelledBy="workflow-title" className="bg-paper">
-        <Container>
-          <div className="max-w-2xl">
-            <h2 id="workflow-title" className="display display-play text-[clamp(2rem,3.6vw,3rem)] text-ink">
-              {dict.flow.title}
-            </h2>
-            <p className="mt-3 text-lg text-muted">{dict.flow.lead}</p>
-          </div>
-
-          {/* A real sequence, so numbers carry meaning. Vertical on mobile, horizontal on desktop. */}
-          <ol className="relative mt-12 grid gap-6 lg:grid-cols-7 lg:gap-4">
-            <span aria-hidden="true" className="absolute top-5 bottom-5 left-5 w-0.5 bg-line lg:top-5 lg:right-[7%] lg:bottom-auto lg:left-[7%] lg:h-0.5 lg:w-auto" />
-            {dict.flow.steps.map((step, i) => (
-              <li key={step.title} className="group relative grid content-start grid-cols-[2.5rem_1fr] gap-4 lg:grid-cols-1 lg:gap-3">
-                <span className="relative grid size-10 place-items-center rounded-full bg-white font-display text-lg font-semibold text-brand ring-2 ring-line transition-[background-color,color,box-shadow] duration-(--duration-base) group-hover:bg-brand group-hover:text-white group-hover:ring-brand">
-                  {i + 1}
-                </span>
-                <span>
-                  <span className="block font-semibold leading-snug text-ink">{step.title}</span>
-                  <span className="mt-1 block text-[0.9375rem] leading-relaxed text-muted">{step.body}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-
-          <div className="mt-16 flex flex-col gap-4 rounded-card bg-white p-6 ring-1 ring-line sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+      {/* Pins while scrolling and reveals one step at a time (WorkflowScroll), then releases into the next section. */}
+      <section id="workflow" aria-labelledby="workflow-title" className="scroll-mt-18 bg-paper">
+        <WorkflowScroll dict={dict} />
+        <Container className="pb-16 sm:pb-24">
+          <div className="flex flex-col gap-4 rounded-card bg-white p-6 ring-1 ring-line sm:p-8 lg:flex-row lg:items-center lg:justify-between">
             <h3 className="max-w-sm text-lg font-semibold">{dict.integrations.title}</h3>
             <ul className="flex flex-wrap gap-2">
               {dict.integrations.items.map((item) => (
@@ -104,7 +84,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </ul>
           </div>
         </Container>
-      </Section>
+      </section>
 
       <Section id="about" labelledBy="about-title">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">

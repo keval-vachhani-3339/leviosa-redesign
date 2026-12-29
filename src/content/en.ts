@@ -114,6 +114,20 @@ export const en: Dict = {
       { title: "Follow-up", body: "Automated reminders and follow-ups." },
     ],
   },
+  flowVisual: {
+    stepOf: "Step {current} of {total}",
+    booking: { days: ["M", "T", "W", "T", "F"], week: "Week 2", slot: "09:00 Booked online", free: "Available" },
+    questionnaire: { title: "Pre-visit questionnaire", q1: "Reason for visit", q2: "Current medication", q3: "Allergies", send: "Send answers" },
+    checkin: { welcome: "Welcome", action: "Check me in", id: "With electronic ID" },
+    record: { template: "Template: Return visit", answers: "Questionnaire answers", note: "Clinical note" },
+    orders: [
+      { title: "Electronic prescription", state: "Sent to pharmacy" },
+      { title: "Blood test", state: "Request sent" },
+      { title: "Radiology", state: "Request sent" },
+    ],
+    invoice: { title: "Invoice 1042", line: "Consultation", patient: "Patient share", insurer: "Health insurer share", sent: "Claim sent electronically" },
+    followup: { sms: "Reminder: you have an appointment tomorrow at 09:00.", later: "Follow-up in 2 weeks", from: "The clinic" },
+  },
   integrations: {
     title: "Connected to the systems your clinic already uses",
     items: ["National healthcare services", "Icelandic Health Insurance", "National Registry", "Electronic ID"],

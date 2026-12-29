@@ -112,6 +112,20 @@ export const is = {
       { title: "Eftirfylgni", body: "Sjálfvirkar áminningar og eftirfylgni." },
     ],
   },
+  flowVisual: {
+    stepOf: "Skref {current} af {total}",
+    booking: { days: ["M", "Þ", "M", "F", "F"], week: "Vika 2", slot: "09:00 Bókað á netinu", free: "Laus tími" },
+    questionnaire: { title: "Spurningalisti fyrir tíma", q1: "Ástæða komu", q2: "Lyf sem þú tekur", q3: "Ofnæmi", send: "Senda svör" },
+    checkin: { welcome: "Velkomin", action: "Innrita mig", id: "Með rafrænum skilríkjum" },
+    record: { template: "Sniðmát: Endurkoma", answers: "Svör úr spurningalista", note: "Klínísk skráning" },
+    orders: [
+      { title: "Rafrænn lyfseðill", state: "Sendur í apótek" },
+      { title: "Blóðrannsókn", state: "Beiðni send" },
+      { title: "Myndgreining", state: "Beiðni send" },
+    ],
+    invoice: { title: "Reikningur 1042", line: "Viðtal", patient: "Hlutur sjúklings", insurer: "Hlutur Sjúkratrygginga", sent: "Krafa send rafrænt" },
+    followup: { sms: "Áminning: þú átt tíma á morgun kl. 09:00.", later: "Eftirfylgni eftir 2 vikur", from: "Stofan" },
+  },
   integrations: {
     title: "Tengt við kerfin sem stofan notar nú þegar",
     items: ["Landskerfi heilbrigðisþjónustu", "Sjúkratryggingar Íslands", "Þjóðskrá", "Rafræn skilríki"],
