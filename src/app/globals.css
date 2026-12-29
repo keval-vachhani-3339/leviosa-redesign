@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
+/*
+  Design tokens. Every colour, font, radius and duration in the app comes from here.
+  Tailwind utilities are generated from @theme (bg-brand, text-ink, rounded-card, …).
+  Contrast ratios are listed on /[lang]/design-system and computed in src/lib/contrast.ts.
+*/
+@theme {
+  /* Brand: Leviosa violet and logo mint, evolved from leviosa.is */
+  --color-brand: #4b12d9;        /* primary actions, links, headings */
+  --color-brand-strong: #370a9e; /* hover / pressed */
+  --color-brand-soft: #eeeafd;   /* tinted surfaces */
+  --color-mint: #5ce6c4;         /* accent fill only, never text on white */
+  --color-mint-soft: #dcfaf2;
+  --color-mint-ink: #0a6e58;     /* mint as text on white (AA) */
+
+  /* Neutrals: cool, violet-tinted, not cream */
+  --color-ink: #170b3b;          /* body text */
+  --color-muted: #514a6e;        /* secondary text */
+  --color-line: #d9d3ef;         /* borders, dividers */
+  --color-paper: #f8f7fd;        /* page background sections */
+  --color-white: #ffffff;
+
+  /* Feedback */
+  --color-danger: #b3261e;
+  --color-danger-soft: #fdecea;
+  --color-success: #0a6e58;
+  --color-success-soft: #dcfaf2;
+
+  /* Type */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+
+  /* Radii: small for controls, larger for surfaces, pill for buttons and tags */
+  --radius-control: 0.5rem;
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem; /* 17px base: readable on older, low-DPI clinic screens */
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible focus everywhere (WCAG 2.4.7 / 2.4.11). Two rings so it shows on violet and white. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-white);
+  border-radius: 0.375rem;
+}
+.on-dark :where(a, button):focus-visible {
+  outline-color: var(--color-mint);
+  box-shadow: none;
+}
+
+/* Interactive display type: Fraunces is variable (wght, SOFT, opsz).
+   Headings soften and gain weight under the pointer. */
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-weight: 480;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  transition: font-weight 600ms var(--ease-out-soft), font-variation-settings 600ms var(--ease-out-soft);
+}
+.display-play:hover {
+  font-weight: 620;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+/* The one orchestrated moment: the hero headline settles in weight, then the calendar fills. */
+@keyframes settle-weight {
+  from { font-weight: 300; opacity: 0; transform: translateY(0.25em); }
+  to   { font-weight: 480; opacity: 1; transform: none; }
+}
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes chip-done {
+  from { background: var(--color-paper); color: var(--color-muted); }
+  to   { background: var(--color-mint-soft); color: var(--color-mint-ink); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.anim-settle { animation: settle-weight 900ms var(--ease-out-soft) both; }
+.anim-row    { animation: row-in 500ms var(--ease-out-soft) both; }
+.anim-chip   { animation: chip-done 400ms var(--ease-out-soft) both; }
+.anim-toast  { animation: toast-in 500ms var(--ease-out-soft) both; }
+.anim-fade   { animation: fade-in var(--duration-base) var(--ease-out-soft) both; }
+.anim-draw   { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease-out-soft) forwards; }
+
+/* Respect reduced motion: show the end state immediately. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  /* Chevron for native <select>, drawn in --color-muted */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23514a6e' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
 }
