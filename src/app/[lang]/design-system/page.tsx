@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ClinicDoodles } from "@/components/site/ClinicDoodles";
 import { Alert } from "@/components/ui/Alert";
 import { Button } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
@@ -22,6 +23,10 @@ const colours = [
   { name: "brand-soft", hex: "#eeeafd", use: "Tinted surfaces" },
   { name: "mint", hex: "#5ce6c4", use: "Accent fill only, with ink text" },
   { name: "mint-ink", hex: "#0a6e58", use: "Mint as text, success" },
+  { name: "sky", hex: "#4aa8ff", use: "New. Reception role, fills with ink text" },
+  { name: "sky-ink", hex: "#0b5cad", use: "New. Sky as text" },
+  { name: "sun", hex: "#ffc247", use: "New. Patients, reminders, fills with ink text" },
+  { name: "sun-ink", hex: "#8a5300", use: "New. Sun as text" },
   { name: "ink", hex: "#170b3b", use: "Body text, footer" },
   { name: "muted", hex: "#514a6e", use: "Secondary text" },
   { name: "line", hex: "#d9d3ef", use: "Borders (not text)" },
@@ -62,7 +67,7 @@ export default async function DesignSystem({ params }: PageProps<"/[lang]/design
         <Container>
           <h2 id="colour-title" className="display text-3xl">Colour</h2>
           <p className="mt-2 max-w-2xl text-muted">
-            Violet and mint come from the current Leviosa logo, so existing customers still recognise the brand. Contrast is computed against white; AA needs 4.5 for text, 3 for large text and UI.
+            Violet and mint come from the current Leviosa logo, so existing customers still recognise the brand. Sky and sun are new: one colour per audience (managers violet, reception sky, clinicians mint, patients sun), and warmth the current site lacks. Contrast is computed against white; AA needs 4.5 for text, 3 for large text and UI.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {colours.map((c) => {
@@ -132,6 +137,28 @@ export default async function DesignSystem({ params }: PageProps<"/[lang]/design
             <p className="mt-6 text-muted">
               150ms for hover and press, 280ms for panels, one 2.5s load sequence on the hero. Everything collapses to the end state under prefers-reduced-motion.
             </p>
+          </div>
+        </Container>
+      </Section>
+
+      <Section labelledBy="doodles-title">
+        <Container>
+          <h2 id="doodles-title" className="display text-3xl">Clinic illustrations</h2>
+          <p className="mt-2 max-w-2xl text-muted">
+            Line drawings of clinic tools in <code>ClinicDoodles</code>: inline SVG strokes, no image downloads, decorative (aria-hidden) and kept in the margins. They drift slowly; reduced motion stops them.
+          </p>
+          <div className="relative isolate mt-8 h-56 overflow-hidden rounded-card bg-paper ring-1 ring-line">
+            <ClinicDoodles
+              items={[
+                { icon: "stethoscope", top: "18%", left: "4%", size: 110, tone: "text-brand" },
+                { icon: "syringe", top: "20%", left: "22%", size: 100, tone: "text-sky" },
+                { icon: "capsule", top: "28%", left: "38%", size: 80, tone: "text-sun" },
+                { icon: "thermometer", top: "22%", left: "51%", size: 90, tone: "text-sky-ink" },
+                { icon: "clipboard", top: "22%", left: "63%", size: 90, tone: "text-brand" },
+                { icon: "plaster", top: "28%", left: "75%", size: 80, tone: "text-sun-ink" },
+                { icon: "pulse", top: "24%", left: "86%", size: 110, tone: "text-mint-ink" },
+              ]}
+            />
           </div>
         </Container>
       </Section>

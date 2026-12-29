@@ -86,6 +86,14 @@ clinical side. I dropped the scribble highlights because they cut through headin
 the personality instead (drawn on load in the hero, used again in the closing call to action). Mint is never text on
 white (1.6:1); `mint-ink #0a6e58` is used for text instead. Ratios are computed live on the design system page
 ([`src/lib/contrast.ts`](src/lib/contrast.ts)).
+**Extended palette and clinic illustrations:** two new colours not on leviosa.is, `sky #4aa8ff` and `sun #ffc247`
+(each with a `-soft` surface and an AA `-ink` text shade), give each audience its own colour: managers violet, reception
+sky, clinicians mint, patients sun ([`RoleTabs`](src/components/site/RoleTabs.tsx)). The workflow panel tint cycles
+through them step by step. Line drawings of clinic tools (stethoscope, syringe, capsule, thermometer, clipboard, plaster,
+pulse line, cross) drift slowly in the margins of the hero, the mandate band, the closing call to action, and the log in
+and demo pages ([`ClinicDoodles`](src/components/site/ClinicDoodles.tsx)). They're inline SVG strokes, so there's
+nothing to download; they're `aria-hidden`, mostly hidden on small screens, and stopped by reduced motion. They make the
+page read as a clinic without falling back on stock photos.
 **Trade-off:** less playful than today's site, and fonts are the heaviest asset: Fraunces with three variable axes is ~105–120 KB per subset (browsers fetch only the subsets a page uses; `display: swap` keeps text visible meanwhile). Dropping the `WONK`/`SOFT` axes is the first saving if it measures slow.
 
 ### 5. Only verified claims, and placeholders that say so
@@ -198,4 +206,5 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 | 20:10–20:15 | Design system page, CSS layering and focus fix after screenshot review (`0e7247d`) |
 | 20:15–20:30 | Audit and IA write-up (`7e43b9e`), README |
 | 20:30–20:40 | Production build, responsive checks, polish |
-| 20:40–21:00 | Scroll-pinned workflow section with Motion and step illustrations, verified at 1440px and 390px |
+| 20:40–20:55 | Scroll-pinned workflow section with Motion and step illustrations, verified at 1440px and 390px |
+| 20:55–21:10 | Extended palette (sky, sun) per audience, clinic tool illustrations, design system update |

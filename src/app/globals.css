@@ -14,6 +14,15 @@
   --color-mint-soft: #dcfaf2;
   --color-mint-ink: #0a6e58;     /* mint as text on white (AA) */
 
+  /* Extended palette (new, not on leviosa.is): one colour per audience, so roles are easy to tell apart.
+     sky = reception and patients' calendar, sun = patients and reminders. Fills carry ink text; *-ink is for text on white. */
+  --color-sky: #4aa8ff;
+  --color-sky-soft: #e2f1ff;
+  --color-sky-ink: #0b5cad;
+  --color-sun: #ffc247;
+  --color-sun-soft: #fff3d6;
+  --color-sun-ink: #8a5300;
+
   /* Neutrals: cool, violet-tinted, not cream */
   --color-ink: #170b3b;          /* body text */
   --color-muted: #514a6e;        /* secondary text */
@@ -111,6 +120,13 @@ body {
 @keyframes draw {
   to { stroke-dashoffset: 0; }
 }
+/* Clinic tools drift slowly in the background. Transform only, so it stays cheap on old machines. */
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+.anim-drift { animation: drift var(--d, 10s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }

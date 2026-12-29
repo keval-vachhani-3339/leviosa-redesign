@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClinicFinder } from "@/components/site/ClinicFinder";
 import { buttonClasses } from "@/components/ui/Button";
+import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { Container } from "@/components/ui/Container";
 import { Tag } from "@/components/ui/Tag";
 import { getDict, hasLocale } from "@/lib/i18n";
@@ -23,7 +24,8 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
   const t = dict.login;
 
   return (
-    <div className="bg-paper">
+    <div className="relative isolate bg-paper">
+      <ClinicDoodles items={doodleSets.page} />
       <Container className="py-14 sm:py-20">
         <h1 className="display display-play anim-settle text-[clamp(2.4rem,5vw,3.75rem)] text-brand">{t.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">{t.lead}</p>

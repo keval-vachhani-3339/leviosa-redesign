@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DemoFlow } from "@/components/demo/DemoFlow";
+import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { Container } from "@/components/ui/Container";
 import { getDict, hasLocale } from "@/lib/i18n";
 
@@ -15,7 +16,8 @@ export default async function DemoPage({ params }: PageProps<"/[lang]/demo">) {
   const dict = getDict(lang);
 
   return (
-    <div className="bg-paper">
+    <div className="relative isolate bg-paper">
+      <ClinicDoodles items={doodleSets.page} />
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h1 className="display display-play anim-settle text-[clamp(2.4rem,5vw,3.75rem)] text-brand">{dict.demo.title}</h1>

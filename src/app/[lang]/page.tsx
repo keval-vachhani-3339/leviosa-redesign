@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { ProductMock } from "@/components/site/ProductMock";
 import { RoleTabs } from "@/components/site/RoleTabs";
 import { WorkflowScroll } from "@/components/site/workflow/WorkflowScroll";
@@ -16,8 +17,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <>
       {/* Hero: what it is (in the words clinics search for), who it's for, the two actions. */}
-      <div className="relative overflow-hidden">
+      <div className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[44%] rounded-bl-[3rem] bg-brand-soft lg:block" />
+        <ClinicDoodles items={doodleSets.hero} />
         <Container className="grid items-center gap-14 pt-10 pb-20 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-28">
           <div>
             <h1 className="display display-play anim-settle text-[clamp(2.4rem,5.4vw,4.1rem)] text-brand text-balance">
@@ -44,7 +46,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </div>
 
       {/* The December 2026 mandate is the reason clinics are evaluating now. */}
-      <div className="on-dark bg-brand text-white">
+      <div className="on-dark relative isolate overflow-hidden bg-brand text-white">
+        <ClinicDoodles items={doodleSets.band} />
         <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <h2 className="display text-2xl sm:text-3xl">{dict.mandate.title}</h2>
@@ -111,7 +114,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
       <Section className="pt-0">
         <Container>
-          <div className="relative overflow-hidden rounded-card bg-brand-soft px-6 py-12 sm:px-12 sm:py-16">
+          <div className="relative isolate overflow-hidden rounded-card bg-brand-soft px-6 py-12 sm:px-12 sm:py-16">
+            <ClinicDoodles items={doodleSets.cta} />
             <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute -right-10 -bottom-16 w-56 opacity-90 sm:w-72">
               <path d="M40 30v110h120" fill="none" stroke="var(--color-mint)" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

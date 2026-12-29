@@ -11,6 +11,9 @@ import { StepVisual } from "./StepVisual";
 // Scroll distance per step while the section is pinned. 70vh feels deliberate without dragging.
 const VH_PER_STEP = 70;
 
+// Panel tint cycles through the palette as steps change (hex, because Motion interpolates colours, not CSS variables).
+const PANEL_TINTS = ["#eeeafd", "#e2f1ff", "#dcfaf2", "#fff3d6"];
+
 /** True once the viewport is wide and tall enough for the pinned layout. */
 function usePinnedLayout() {
   const [pinned, setPinned] = useState(false);
@@ -129,7 +132,13 @@ function Pinned({ dict }: { dict: Dict }) {
           </div>
 
           <div className="relative">
-            <div aria-hidden="true" className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-brand-soft" />
+            <m.div
+              aria-hidden="true"
+              className="absolute -inset-6 -z-10 rounded-[2.5rem]"
+              initial={false}
+              animate={{ backgroundColor: PANEL_TINTS[active % PANEL_TINTS.length] }}
+              transition={{ duration: 0.5 }}
+            />
             <p aria-live="polite" className="text-sm font-semibold text-brand">
               {fill(dict.flowVisual.stepOf, { current: active + 1, total: n })}
             </p>
