@@ -127,6 +127,11 @@ body {
 }
 .anim-drift { animation: drift var(--d, 10s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
 
+/* "Pause animation" button (WCAG 2.2.2) */
+[data-motion="off"] :is(.anim-drift, .animate-ping) {
+  animation-play-state: paused !important;
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -144,6 +149,7 @@ body {
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important; /* stop looping animations instead of flickering at 1ms */
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }

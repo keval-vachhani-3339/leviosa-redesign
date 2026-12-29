@@ -19,6 +19,8 @@ export const en: Dict = {
     placeholder: "Placeholder: content pending",
     language: "Language",
     otherLang: "Íslenska",
+    pauseMotion: "Pause animation",
+    playMotion: "Play animation",
   },
   nav: {
     solution: "Product",

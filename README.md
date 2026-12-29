@@ -107,6 +107,13 @@ brief explicitly forbids invented stats.
 **Trade-off:** the page is less punchy until real proof arrives. The layout already has slots for it.
 
 ### Also worth knowing
+- **Pause animation button** ([`MotionToggle`](src/components/site/MotionToggle.tsx)), bottom-right on every page.
+  The drifting clinic tools and pulsing hints loop for more than 5 seconds, and WCAG 2.2.2 asks for a way to pause that.
+  The button sets `data-motion="off"` on `<html>`, CSS pauses those animations, and the choice is remembered in
+  localStorage (read with `useSyncExternalStore`, so there's no hydration mismatch). I also fixed the reduced-motion
+  rule: looping animations now stop (`animation-iteration-count: 1`) instead of flickering at 1ms.
+- I tried a full-page "heartbeat" background (breathing glows and a travelling ECG line) and removed it after
+  review. It crossed headings and form fields, competed with the content, and added constant motion on every screen.
 - **"Try it yourself" on the home page** ([`TryDemo`](src/components/site/TryDemo.tsx)): visitors book a free slot,
   check the patient in and finish the visit, and an invoice plus a "claim sent to the health insurer" confirmation appear.
   It's three clicks with no sign-up. It goes further than the founder's "show the real product": visitors *use* it, and
