@@ -7,6 +7,58 @@ export const en: Dict = {
     description:
       "Booking, records, invoicing and electronic claims to the health insurer in one system.",
   },
+  seo: {
+    home: {
+      title: "Leviosa: EHR and practice management for private clinics in Iceland",
+      description:
+        "Electronic health records, online booking, invoicing and electronic claims to Icelandic Health Insurance in one cloud system for private clinics in Iceland.",
+    },
+    about: {
+      title: "About Leviosa: our story and team",
+      description:
+        "Leviosa was founded in 2019 by an emergency physician and is partly owned by more than 60 healthcare professionals. Read our story and meet the team.",
+    },
+    login: {
+      title: "Log in for clinics and patients",
+      description:
+        "Clinic staff: find your clinic's login page. Patients: book appointments and log in to the patient portal. Answers to common questions.",
+    },
+    demo: {
+      title: "Book a Leviosa demo",
+      description:
+        "Book a Leviosa demo for your clinic in three steps. We walk through the calendar, invoicing, claims to Icelandic Health Insurance and how switching works.",
+    },
+    ogAlt: "Leviosa: patient record and practice system for private clinics",
+  },
+  homeFaq: {
+    title: "Common questions",
+    items: [
+      {
+        q: "What is Leviosa?",
+        a: "Leviosa is a cloud system for private clinics in Iceland: booking, electronic health records, invoicing, electronic claims to Icelandic Health Insurance and a patient portal, all in one place.",
+      },
+      {
+        q: "Who is Leviosa for?",
+        a: "Private clinics and their staff: managers, reception and physicians, psychologists and other healthcare providers. Patients use the patient portal to book appointments and fill in questionnaires.",
+      },
+      {
+        q: "Does Leviosa connect to Icelandic Health Insurance?",
+        a: "Yes. Invoices and claims to Icelandic Health Insurance are created from the visit. Leviosa also connects to the National Registry, national healthcare services and electronic ID.",
+      },
+      {
+        q: "Why are clinics switching systems now?",
+        a: "Digital patient records are mandatory from December 2026, so many clinics are choosing a system. In a demo we walk through your workflow and how switching works.",
+      },
+      {
+        q: "How do I see the system?",
+        a: "Book a demo. It takes three short steps, and we show the calendar, invoicing and claims as they would look for your clinic.",
+      },
+      {
+        q: "I'm a patient. Where do I go?",
+        a: "The login page has the patient portal and guidance on booking. To change or cancel an appointment, contact your clinic.",
+      },
+    ],
+  },
   common: {
     skip: "Skip to content",
     bookDemo: "Book a demo",
@@ -180,7 +232,6 @@ export const en: Dict = {
     quote: "A quote from a physician or clinic manager goes here, with permission.",
   },
   aboutPage: {
-    metaTitle: "About Leviosa and the team",
     title: "Designed by healthcare providers, for healthcare providers",
     lead: "Leviosa was founded in 2019 by an emergency physician who wanted healthcare providers to own the tools they use every day. The goal: less documentation time, less admin and better communication between providers and patients.",
     facts: [

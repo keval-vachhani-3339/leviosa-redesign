@@ -4,12 +4,19 @@ import { ClinicFinder } from "@/components/site/ClinicFinder";
 import { buttonClasses } from "@/components/ui/Button";
 import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { Container } from "@/components/ui/Container";
+import { FaqList } from "@/components/ui/FaqList";
 import { Tag } from "@/components/ui/Tag";
 import { getDict, hasLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/login">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDict(lang).common.login } : {};
+  if (!hasLocale(lang)) return {};
+  const { seo } = getDict(lang);
+  const { title, description } = seo.login;
+  return pageMetadata({ lang, path: "/login", title, description, imageAlt: seo.ogAlt });
 }
 
 /**
@@ -25,6 +32,7 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
 
   return (
     <div className="relative isolate bg-paper">
+      <JsonLd data={faqSchema(lang, t.faq)} />
       <ClinicDoodles items={doodleSets.page} />
       <Container className="py-14 sm:py-20">
         <h1 className="display display-play anim-settle text-[clamp(2.4rem,5vw,3.75rem)] text-brand">{t.title}</h1>
@@ -69,18 +77,8 @@ export default async function LoginPage({ params }: PageProps<"/[lang]/login">) 
 
         <section id="faq" aria-labelledby="faq-title" className="mt-16 max-w-3xl scroll-mt-24">
           <h2 id="faq-title" className="display text-3xl text-ink">{t.faqTitle}</h2>
-          <div className="mt-6 divide-y divide-line rounded-card bg-white ring-1 ring-line">
-            {t.faq.map((item) => (
-              <details key={item.q} className="group px-6">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 shrink-0 fill-none stroke-brand stroke-2 transition-transform duration-(--duration-base) group-open:rotate-45">
-                    <path d="M10 4v12M4 10h12" strokeLinecap="round" />
-                  </svg>
-                </summary>
-                <p className="anim-fade pb-5 text-muted">{item.a}</p>
-              </details>
-            ))}
+          <div className="mt-6">
+            <FaqList items={t.faq} />
           </div>
         </section>
       </Container>

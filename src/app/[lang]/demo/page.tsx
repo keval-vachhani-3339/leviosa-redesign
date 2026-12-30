@@ -4,10 +4,14 @@ import { DemoFlow } from "@/components/demo/DemoFlow";
 import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { Container } from "@/components/ui/Container";
 import { getDict, hasLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/demo">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDict(lang).demo.title } : {};
+  if (!hasLocale(lang)) return {};
+  const { seo } = getDict(lang);
+  const { title, description } = seo.demo;
+  return pageMetadata({ lang, path: "/demo", title, description, imageAlt: seo.ogAlt });
 }
 
 export default async function DemoPage({ params }: PageProps<"/[lang]/demo">) {

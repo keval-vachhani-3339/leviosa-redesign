@@ -6,9 +6,9 @@ an About and team page, a three-step *Request a demo* flow and a design system p
 - **Audit:** [`docs/AUDIT.md`](docs/AUDIT.md)
 - **Sitemap and IA:** [`docs/INFORMATION-ARCHITECTURE.md`](docs/INFORMATION-ARCHITECTURE.md)
 - **Design system:** `/is/design-system`, an internal page: not linked from the site and marked `noindex`, so reach it by URL (tokens in [`src/app/globals.css`](src/app/globals.css), components in [`src/components/ui`](src/components/ui))
-- **SEO:** `/sitemap.xml` (every public page in Icelandic and English, with hreflang alternates) and `/robots.txt`
-  (blocks the internal design system page). Absolute URLs use `NEXT_PUBLIC_SITE_URL`, or the production domain
-  automatically on Vercel.
+- **SEO and AEO:** `/sitemap.xml` (every public page in both languages, with hreflang), `/robots.txt` (blocks the
+  internal design system page) and `/llms.txt` (a plain-text summary for AI assistants, built from the site copy).
+  Absolute URLs use `NEXT_PUBLIC_SITE_URL`, or the production domain automatically on Vercel.
 
 ## 1. Install and run
 
@@ -149,6 +149,17 @@ brief explicitly forbids invented stats.
   CSS masks and painted in the ink colour. They are grouped by what each organisation *is* (funding and acceleration,
   healthcare institutions), not by an unverified relationship, and are deliberately not called "certifications":
   none of them certify software.
+- **Search and AI answers (SEO/AEO).** leviosa.is is English only, repeats one description on every page, has no
+  robots.txt, a sitemap whose only entry is a "todo" note, and no canonical, hreflang, share tags or structured data.
+  Here, [`pageMetadata`](src/lib/seo.ts) gives every page its own title and description (with the terms buyers search
+  for, such as *sjúkraskrárkerfi* and *rafrænar kröfur til Sjúkratrygginga*), a canonical URL, hreflang to the same page
+  in the other language, and Open Graph/Twitter tags with a generated share image per language
+  ([`opengraph-image.tsx`](src/app/[lang]/opengraph-image.tsx)). Structured data ([`schema.ts`](src/lib/schema.ts)):
+  Organization and WebSite on every page, SoftwareApplication and FAQPage on Home, FAQPage on Log in, AboutPage with
+  the team as Person entries. No price, rating or certification is claimed, because none is published. A buyer FAQ on
+  Home answers the questions AI assistants get asked, using only facts already on the site. The favicon and Apple icon
+  are the Leviosa L with its mint mark. Next steps that need content rather than code: product pages from the sitemap,
+  Icelandic URLs, Search Console and Bing Webmaster Tools, and mentions on partner and press sites.
 - The step illustrations are product UI drawn in code, not photos: the founder asked for no stock imagery, and they cost
   a few hundred bytes.
 - **Icelandic first:** `/` redirects to `/is` ([`src/proxy.ts`](src/proxy.ts)); `<html lang>` follows the route; both

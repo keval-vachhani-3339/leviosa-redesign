@@ -8,8 +8,21 @@ import { TryDemo } from "@/components/site/TryDemo";
 import { WorkflowScroll } from "@/components/site/workflow/WorkflowScroll";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
+import { FaqList } from "@/components/ui/FaqList";
 import { Tag } from "@/components/ui/Tag";
 import { getDict, hasLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema, softwareSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import type { Metadata } from "next";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { seo } = getDict(lang);
+  const { title, description } = seo.home;
+  return pageMetadata({ lang, path: "", title, description, absoluteTitle: true, imageAlt: seo.ogAlt });
+}
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -18,6 +31,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <JsonLd data={[softwareSchema(lang, dict), faqSchema(lang, dict.homeFaq.items)]} />
       {/* Hero: what it is (in the words clinics search for), who it's for, the two actions. */}
       <div className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[44%] rounded-bl-[3rem] bg-brand-soft lg:block" />
@@ -127,7 +141,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Container>
       </Section>
 
-      <Section className="pt-0">
+      {/* Buyer questions, answered in plain words. Same text is in the FAQPage structured data above. */}
+      <Section id="faq" labelledBy="faq-title" className="bg-paper">
+        <Container className="grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+          <h2 id="faq-title" className="display display-play text-[clamp(2rem,3.6vw,3rem)] text-ink lg:sticky lg:top-28 lg:self-start">
+            {dict.homeFaq.title}
+          </h2>
+          <FaqList items={dict.homeFaq.items} />
+        </Container>
+      </Section>
+
+      <Section>
         <Container>
           <div className="relative isolate overflow-hidden rounded-card bg-brand-soft px-6 py-12 sm:px-12 sm:py-16">
             <ClinicDoodles items={doodleSets.cta} />

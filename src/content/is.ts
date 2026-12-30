@@ -5,6 +5,58 @@ export const is = {
     description:
       "Tímabókanir, sjúkraskrá, reikningagerð og rafræn samskipti við Sjúkratryggingar í einu kerfi.",
   },
+  seo: {
+    home: {
+      title: "Leviosa: sjúkraskrárkerfi og stofukerfi fyrir einkareknar læknastofur",
+      description:
+        "Rafræn sjúkraskrá, tímabókunarkerfi, reikningagerð og rafrænar kröfur til Sjúkratrygginga í einu skýjakerfi fyrir einkareknar læknastofur á Íslandi.",
+    },
+    about: {
+      title: "Um Leviosa: sagan og teymið",
+      description:
+        "Leviosa var stofnað 2019 af bráðalækni og er að hluta í eigu yfir 60 heilbrigðisstarfsmanna. Kynntu þér söguna, teymið og samstarfsaðilana.",
+    },
+    login: {
+      title: "Innskráning fyrir stofur og sjúklinga",
+      description:
+        "Starfsfólk: finndu innskráningarsíðu stofunnar þinnar. Sjúklingar: bókaðu tíma og skráðu þig inn á Mínar síður. Svör við algengum spurningum.",
+    },
+    demo: {
+      title: "Bóka kynningu á Leviosa",
+      description:
+        "Bókaðu kynningu á Leviosa fyrir stofuna þína í þremur skrefum. Við förum yfir dagatal, reikninga, kröfur til Sjúkratrygginga og hvernig skiptin ganga fyrir sig.",
+    },
+    ogAlt: "Leviosa: sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur",
+  },
+  homeFaq: {
+    title: "Algengar spurningar",
+    items: [
+      {
+        q: "Hvað er Leviosa?",
+        a: "Leviosa er skýjalausn fyrir einkareknar læknastofur á Íslandi: tímabókanir, rafræn sjúkraskrá, reikningagerð, rafrænar kröfur til Sjúkratrygginga og Mínar síður fyrir sjúklinga, allt í einu kerfi.",
+      },
+      {
+        q: "Fyrir hverja er Leviosa?",
+        a: "Fyrir einkareknar stofur og starfsfólk þeirra: stjórnendur, móttöku og lækna, sálfræðinga og annað heilbrigðisstarfsfólk. Sjúklingar nota Mínar síður til að bóka tíma og fylla út spurningalista.",
+      },
+      {
+        q: "Tengist Leviosa Sjúkratryggingum Íslands?",
+        a: "Já. Reikningar og kröfur til Sjúkratrygginga verða til úr heimsókninni. Leviosa tengist einnig Þjóðskrá, landskerfum heilbrigðisþjónustu og rafrænum skilríkjum.",
+      },
+      {
+        q: "Af hverju eru stofur að skipta um kerfi núna?",
+        a: "Rafræn sjúkraskrá er skylda frá desember 2026, svo margar stofur eru að velja kerfi. Í kynningu förum við yfir ykkar vinnuflæði og hvernig skiptin ganga fyrir sig.",
+      },
+      {
+        q: "Hvernig sé ég kerfið?",
+        a: "Bókaðu kynningu. Það tekur þrjú stutt skref og við sýnum dagatalið, reikningana og kröfurnar eins og þau myndu líta út fyrir ykkar stofu.",
+      },
+      {
+        q: "Ég er sjúklingur. Hvert fer ég?",
+        a: "Á innskráningarsíðunni finnurðu Mínar síður og leiðbeiningar um tímabókanir. Til að breyta eða afbóka tíma hefurðu samband við stofuna þína.",
+      },
+    ],
+  },
   common: {
     skip: "Fara beint í efni",
     bookDemo: "Bóka kynningu",
@@ -178,7 +230,6 @@ export const is = {
     quote: "Hér kemur tilvitnun frá lækni eða stjórnanda á stofu, með leyfi.",
   },
   aboutPage: {
-    metaTitle: "Um Leviosa og teymið",
     title: "Hannað af heilbrigðisstarfsfólki, fyrir heilbrigðisstarfsfólk",
     lead: "Leviosa var stofnað árið 2019 af bráðalækni sem vildi taka eignarhald á lausnunum sem heilbrigðisstarfsfólk notar á hverjum degi. Markmiðið er minni skráningartími, minna umstang og betri samskipti milli starfsfólks og sjúklinga.",
     facts: [
