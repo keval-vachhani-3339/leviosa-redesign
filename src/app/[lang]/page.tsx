@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
+import { PartnerBand } from "@/components/site/PartnerBand";
 import { ProductMock } from "@/components/site/ProductMock";
 import { RoleTabs } from "@/components/site/RoleTabs";
 import { TryDemo } from "@/components/site/TryDemo";
@@ -45,6 +46,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <ProductMock dict={dict} />
         </Container>
       </div>
+
+      {/* Who backs Leviosa, right where a buyer asks "is this company real?" */}
+      <PartnerBand dict={dict} />
 
       {/* The December 2026 mandate is the reason clinics are evaluating now. */}
       <div className="on-dark relative isolate overflow-hidden bg-brand text-white">

@@ -13,7 +13,8 @@ import { getDict, hasLocale } from "@/lib/i18n";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/design-system">): Promise<Metadata> {
   const { lang } = await params;
-  return hasLocale(lang) ? { title: getDict(lang).ds.title } : {};
+  // Internal reference for the team and reviewers: reachable by URL, not linked from the site, not indexed.
+  return hasLocale(lang) ? { title: getDict(lang).ds.title, robots: { index: false, follow: false } } : {};
 }
 
 // Mirrors @theme in globals.css. Usage notes say where each colour may and may not be used.

@@ -5,7 +5,7 @@ an About and team page, a three-step *Request a demo* flow and a design system p
 
 - **Audit:** [`docs/AUDIT.md`](docs/AUDIT.md)
 - **Sitemap and IA:** [`docs/INFORMATION-ARCHITECTURE.md`](docs/INFORMATION-ARCHITECTURE.md)
-- **Design system:** `/is/design-system` (tokens in [`src/app/globals.css`](src/app/globals.css), components in [`src/components/ui`](src/components/ui))
+- **Design system:** `/is/design-system`, an internal page: not linked from the site and marked `noindex`, so reach it by URL (tokens in [`src/app/globals.css`](src/app/globals.css), components in [`src/components/ui`](src/components/ui))
 
 ## 1. Install and run
 
@@ -131,12 +131,21 @@ brief explicitly forbids invented stats.
   The step index comes from `useScroll` → `useMotionValueEvent`, and clicking a step scrolls to it. On mobile, short
   screens and `prefers-reduced-motion` it becomes a plain list, each step fading in once. Only one layout renders, so
   screen readers don't hear the steps twice. `LazyMotion` + `domAnimation` + `m` keep the Motion bundle small.
+  The engine is shared ([`ScrollSteps`](src/components/site/scroll-steps/ScrollSteps.tsx)): the About page's
+  "Our story" uses the same component with 4 steps and its own illustrations, so both behave identically.
   Trade-off: a long pinned section costs scroll distance and some JS. Worth it here, because this sequence is the
   clearest explanation of the product.
 - **Known gap, WCAG 2.2.2 (Pause, Stop, Hide):** the drifting clinic tools loop for more than 5 seconds with no on-page
   pause control. I tried a floating Pause animation button and removed it, because it added clutter on every screen.
   Visitors who set reduced motion in their system get no movement. A full build should add a pause control in the
   footer, or limit the drift to a few cycles.
+- **Partners and supporters band** ([`PartnerBand`](src/components/site/PartnerBand.tsx)), under the hero and on the
+  About page. Today's site shows these five logos as tiny white marks on violet in the footer, with alt text
+  "Company 1–5" (audit 1.3). The redesign puts them where a buyer asks "is this company real?", at a readable size,
+  each with its full name as its accessible name. The files from leviosa.is are white-only SVGs, so they are drawn as
+  CSS masks and painted in the ink colour. They are grouped by what each organisation *is* (funding and acceleration,
+  healthcare institutions), not by an unverified relationship, and are deliberately not called "certifications":
+  none of them certify software.
 - The step illustrations are product UI drawn in code, not photos: the founder asked for no stock imagery, and they cost
   a few hundred bytes.
 - **Icelandic first:** `/` redirects to `/is` ([`src/proxy.ts`](src/proxy.ts)); `<html lang>` follows the route; both
@@ -195,9 +204,11 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 
 - Built: Home, Log in, About and team, Demo and the Design system. Product, switching and security pages are in the sitemap only.
 - **About and team** (`src/app/[lang]/about/page.tsx`) merges leviosa.is `/story` and `/team` into one page, as the IA
-  proposes: facts, a 4-step story, and team cards. Bios and facts are taken from the current site, nothing added.
-  Photos are initials avatars marked *Placeholder* until official photos are supplied (I didn't copy images from
-  leviosa.is), and the LinkedIn links from the current cards are left out until their URLs are confirmed.
+  proposes: facts, "Our story" (the 4 steps from leviosa.is/story, pinned one per scroll like the workflow, each with its own illustration: tester feedback, the clinical record, new modules, the road ahead), partners, then the same two team sections as leviosa.is/team. "The team" puts the
+  group photo next to the intro, and "The people behind Leviosa" has headshot cards. Bios, photos and LinkedIn URLs
+  come from the current site, nothing added. Headshots use empty alt text because the name follows immediately, and
+  each LinkedIn link is named "<name> on LinkedIn" instead of a bare icon. The headshots are only 96px originals, so
+  they are shown at 96px; larger cards would need higher-resolution files.
 - **Routes use English slugs** (`/is/login`); a full build would localise them (`/is/innskraning`).
 - **The patient portal URL and the clinic subdomain rule are placeholders or assumptions** to confirm with Leviosa.
 - The product preview is illustrative, not the real UI.

@@ -20,15 +20,15 @@ export function StepVisual({ index, dict }: { index: number; dict: Dict }) {
   return <div aria-hidden="true">{visuals[index]}</div>;
 }
 
-const Tick = () => (
+export const Tick = () => (
   <svg viewBox="0 0 16 16" className="size-3.5 fill-none stroke-current stroke-[2.5]">
     <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-const Line = ({ w }: { w: string }) => <span className="block h-2.5 rounded-pill bg-line" style={{ width: w }} />;
+export const Line = ({ w }: { w: string }) => <span className="block h-2.5 rounded-pill bg-line" style={{ width: w }} />;
 
-function Frame({ children, url = "stofan.leviosa.is" }: { children: ReactNode; url?: string }) {
+export function Frame({ children, url = "stofan.leviosa.is" }: { children: ReactNode; url?: string }) {
   return (
     <div className="overflow-hidden rounded-card bg-white shadow-[0_30px_60px_-30px_rgb(55_10_158/0.4),0_0_0_1px_var(--color-line)]">
       <div className="flex items-center gap-2 border-b border-line bg-paper px-4 py-2">
