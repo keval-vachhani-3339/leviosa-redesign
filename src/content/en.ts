@@ -274,6 +274,17 @@ export const en: Dict = {
       { title: "Productivity tools and new modules", body: "After the first release came productivity tools and new modules. Close collaboration with clinics mapped out processes and workflows." },
       { title: "What comes next", body: "Leviosa keeps evolving with healthcare, aiming for more collaboration, higher productivity and a positive impact on care." },
     ],
+    press: {
+      title: "In the media",
+      lead: "Coverage of Leviosa in Icelandic and international media. Select an item to read the original.",
+      kinds: { news: "News", opinion: "Opinion", video: "Video" },
+      otherLang: { is: "In Icelandic", en: "In English" },
+      read: "Read article",
+      watch: "Watch video",
+      linkLabel: "{action}: {title}, {publisher} (opens in a new tab)",
+      homeTitle: "Leviosa in the media",
+      homeLink: "See all coverage",
+    },
     teamTitle: "The team",
     teamBody: [
       "We are a multidisciplinary group of healthcare professionals, software developers, interoperability experts, user experience designers and project managers.",

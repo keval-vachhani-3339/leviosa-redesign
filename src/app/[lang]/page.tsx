@@ -9,6 +9,8 @@ import { WorkflowScroll } from "@/components/site/workflow/WorkflowScroll";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { FaqList } from "@/components/ui/FaqList";
+import { PressList } from "@/components/site/PressList";
+import { press } from "@/content/press";
 import { Tag } from "@/components/ui/Tag";
 import { getDict, hasLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -138,6 +140,21 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <p className="mt-2 text-muted">{dict.security.body}</p>
             </div>
           </div>
+        </Container>
+      </Section>
+
+      {/* Three press items as proof, with the full list on About */}
+      <Section labelledBy="media-title" className="pt-0">
+        <Container>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 id="media-title" className="display display-play text-[clamp(1.8rem,3vw,2.5rem)] text-ink">
+              {dict.aboutPage.press.homeTitle}
+            </h2>
+            <Link href={`/${lang}/about#media`} className="font-semibold text-brand underline decoration-mint decoration-2 underline-offset-4 hover:decoration-brand">
+              {dict.aboutPage.press.homeLink}
+            </Link>
+          </div>
+          <PressList items={press.slice(0, 4)} dict={dict} lang={lang} className="mt-8" />
         </Container>
       </Section>
 

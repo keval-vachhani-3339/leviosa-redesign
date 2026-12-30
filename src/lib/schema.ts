@@ -1,3 +1,4 @@
+import type { PressItem } from "@/content/press";
 import type { Dict, Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 
@@ -87,6 +88,30 @@ export function aboutSchema(lang: Locale, dict: Dict) {
       image: `${siteUrl}${p.photo}`,
       sameAs: [p.linkedin],
       worksFor: { "@id": orgId },
+    })),
+  };
+}
+
+/** Independent coverage of Leviosa, linked to the original publishers. */
+export function pressSchema(lang: Locale, dict: Dict, items: readonly PressItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: dict.aboutPage.press.title,
+    inLanguage: inLanguage[lang],
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": item.kind === "video" ? "VideoObject" : item.kind === "opinion" ? "OpinionNewsArticle" : "NewsArticle",
+        ...(item.kind === "video" ? { name: item.title } : { headline: item.title }),
+        description: item.excerpt,
+        url: item.url,
+        inLanguage: inLanguage[item.lang],
+        publisher: { "@type": "Organization", name: item.publisher },
+        about: { "@id": orgId },
+        ...(item.year ? { datePublished: String(item.year) } : {}),
+      },
     })),
   };
 }

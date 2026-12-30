@@ -149,6 +149,13 @@ brief explicitly forbids invented stats.
   CSS masks and painted in the ink colour. They are grouped by what each organisation *is* (funding and acceleration,
   healthcare institutions), not by an unverified relationship, and are deliberately not called "certifications":
   none of them certify software.
+- **In the media** ([`press.ts`](src/content/press.ts), [`PressList`](src/components/site/PressList.tsx)): the 8 press
+  items from leviosa.is (Viðskiptablaðið, Northstack, EU-Startups, Vísir, Viðskiptaráð, Læknablaðið), on the About page
+  with a 4-item preview on Home. Each card links to the original article. Headlines and excerpts stay in the language
+  they were published in, and carry `lang` so screen readers pronounce them correctly. Years are shown only where the
+  source states one. Independent coverage is the strongest proof a buyer, or an AI assistant, can check, so it is also
+  in the structured data (an ItemList of news articles) and in `/llms.txt`. Fixed on the way: leviosa.is's
+  "400 healthcare workeres" typo.
 - **Search and AI answers (SEO/AEO).** leviosa.is is English only, repeats one description on every page, has no
   robots.txt, a sitemap whose only entry is a "todo" note, and no canonical, hreflang, share tags or structured data.
   Here, [`pageMetadata`](src/lib/seo.ts) gives every page its own title and description (with the terms buyers search

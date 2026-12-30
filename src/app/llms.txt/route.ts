@@ -1,5 +1,6 @@
 import { en } from "@/content/en";
 import { is } from "@/content/is";
+import { press } from "@/content/press";
 import { socialProfiles } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
 
@@ -35,6 +36,9 @@ ${en.integrations.items.map((i) => `- ${i}`).join("\n")}
 
 ## Team
 ${en.aboutPage.people.map((p) => `- ${p.name}, ${p.role}: ${p.bio}`).join("\n")}
+
+## In the media
+${press.map((p) => `- [${p.title}](${p.url}) (${p.publisher}${p.year ? `, ${p.year}` : ""}${p.lang === "is" ? ", in Icelandic" : ""})`).join("\n")}
 
 ## Common questions
 ${faq}

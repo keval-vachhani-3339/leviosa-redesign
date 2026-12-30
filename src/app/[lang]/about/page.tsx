@@ -3,12 +3,14 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ClinicDoodles, doodleSets } from "@/components/site/ClinicDoodles";
 import { PartnerBand } from "@/components/site/PartnerBand";
+import { PressList } from "@/components/site/PressList";
+import { press } from "@/content/press";
 import { StoryScroll } from "@/components/site/story/StoryScroll";
 import { ButtonLink, buttonClasses } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { fill, getDict, hasLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { aboutSchema } from "@/lib/schema";
+import { aboutSchema, pressSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
@@ -34,7 +36,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
   return (
     <>
-      <JsonLd data={aboutSchema(lang, dict)} />
+      <JsonLd data={[aboutSchema(lang, dict), pressSchema(lang, dict, press)]} />
       <div className="relative isolate overflow-hidden bg-paper">
         <ClinicDoodles items={doodleSets.page} />
         <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
@@ -63,6 +65,19 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <section aria-labelledby="story-title" className="bg-white">
         <StoryScroll dict={dict} />
       </section>
+
+      {/* Press coverage from leviosa.is, linking to the original articles */}
+      <Section id="media" labelledBy="media-title" className="scroll-mt-18 bg-paper">
+        <Container>
+          <div className="max-w-2xl">
+            <h2 id="media-title" className="display display-play text-[clamp(2rem,3.6vw,3rem)] text-ink">
+              {t.press.title}
+            </h2>
+            <p className="mt-3 text-lg text-muted">{t.press.lead}</p>
+          </div>
+          <PressList items={press} dict={dict} lang={lang} className="mt-10" />
+        </Container>
+      </Section>
 
       <PartnerBand dict={dict} />
 

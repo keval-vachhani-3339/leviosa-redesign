@@ -272,6 +272,17 @@ export const is = {
       { title: "Afkastatól og fleiri einingar", body: "Eftir fyrstu útgáfu bættust við afkastatól og nýjar einingar. Náið samstarf við stofur mótaði ferla og vinnuflæði." },
       { title: "Framtíðin", body: "Leviosa heldur áfram að þróast með heilbrigðiskerfinu, með það að markmiði að auka samvinnu og afköst og hafa jákvæð áhrif á heilbrigðisþjónustu." },
     ],
+    press: {
+      title: "Í fjölmiðlum",
+      lead: "Umfjöllun um Leviosa í íslenskum og erlendum miðlum. Smelltu til að lesa upprunalegu greinina.",
+      kinds: { news: "Frétt", opinion: "Skoðun", video: "Myndband" },
+      otherLang: { is: "Á íslensku", en: "Á ensku" },
+      read: "Lesa grein",
+      watch: "Horfa á myndband",
+      linkLabel: "{action}: {title}, {publisher} (opnast í nýjum flipa)",
+      homeTitle: "Leviosa í fjölmiðlum",
+      homeLink: "Sjá alla umfjöllun",
+    },
     teamTitle: "Teymið",
     teamBody: [
       "Við erum fjölbreyttur hópur heilbrigðisstarfsfólks, hugbúnaðarsérfræðinga, sérfræðinga í samvirkni kerfa, notendaupplifunarhönnuða og verkefnastjóra.",
