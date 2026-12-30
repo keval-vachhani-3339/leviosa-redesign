@@ -1,55 +1,59 @@
 // Icelandic is the primary language. Every key here must exist in en.ts (enforced by the Dict type).
 export const is = {
   meta: {
-    title: "Leviosa: sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur",
+    title: "Leviosa: sjúkraskrárkerfi og stofukerfi fyrir einkareknar læknastofur",
     description:
-      "Tímabókanir, sjúkraskrá, reikningagerð og rafræn samskipti við Sjúkratryggingar í einu kerfi.",
+      "Rafræn sjúkraskrá, tímabókanir á netinu, reikningagerð og rafrænar kröfur til Sjúkratrygginga í einu skýjakerfi.",
   },
   seo: {
     home: {
-      title: "Leviosa: sjúkraskrárkerfi og stofukerfi fyrir einkareknar læknastofur",
+      title: "Sjúkraskrárkerfi fyrir stofur í skýinu | Leviosa",
       description:
-        "Rafræn sjúkraskrá, tímabókunarkerfi, reikningagerð og rafrænar kröfur til Sjúkratrygginga í einu skýjakerfi fyrir einkareknar læknastofur á Íslandi.",
+        "Leviosa er rafrænt sjúkraskrárkerfi fyrir stofur í skýinu: tímabókanir á netinu, klínísk skráning, reikningagerð og rafrænar kröfur til Sjúkratrygginga.",
     },
     about: {
-      title: "Um Leviosa: sagan og teymið",
+      title: "Um Leviosa: stofnað af bráðalækni árið 2019",
       description:
-        "Leviosa var stofnað 2019 af bráðalækni og er að hluta í eigu yfir 60 heilbrigðisstarfsmanna. Kynntu þér söguna, teymið og samstarfsaðilana.",
+        "Leviosa var stofnað 2019 af bráðalækni og er að hluta í eigu yfir 60 heilbrigðisstarfsmanna. Kynntu þér söguna og teymið.",
     },
     login: {
-      title: "Innskráning fyrir stofur og sjúklinga",
+      title: "Innskráning fyrir stofur og Mínar síður sjúklinga",
       description:
         "Starfsfólk: finndu innskráningarsíðu stofunnar þinnar. Sjúklingar: bókaðu tíma og skráðu þig inn á Mínar síður. Svör við algengum spurningum.",
     },
     demo: {
-      title: "Bóka kynningu á Leviosa",
+      title: "Bóka kynningu á sjúkraskrárkerfinu",
       description:
         "Bókaðu kynningu á Leviosa fyrir stofuna þína í þremur skrefum. Við förum yfir dagatal, reikninga, kröfur til Sjúkratrygginga og hvernig skiptin ganga fyrir sig.",
     },
-    ogAlt: "Leviosa: sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur",
+    ogAlt: "Leviosa: sjúkraskrárkerfi fyrir einkareknar læknastofur",
   },
   homeFaq: {
     title: "Algengar spurningar",
     items: [
       {
+        q: "Hvað er sjúkraskrárkerfi?",
+        a: "Sjúkraskrárkerfi er hugbúnaður þar sem heilbrigðisstarfsfólk skráir og geymir sjúkraskrá sjúklinga. Leviosa er rafrænt sjúkraskrárkerfi í skýinu sem sameinar sjúkraskrána, tímabókanir, reikningagerð og Mínar síður sjúklinga.",
+      },
+      {
         q: "Hvað er Leviosa?",
-        a: "Leviosa er skýjalausn fyrir einkareknar læknastofur á Íslandi: tímabókanir, rafræn sjúkraskrá, reikningagerð, rafrænar kröfur til Sjúkratrygginga og Mínar síður fyrir sjúklinga, allt í einu kerfi.",
+        a: "Leviosa er sjúkraskrárkerfi og stofukerfi í skýinu fyrir einkareknar stofur á Íslandi: tímabókanir á netinu, rafræn sjúkraskrá, reikningagerð, rafrænar kröfur til Sjúkratrygginga og Mínar síður fyrir sjúklinga, allt í einu kerfi.",
+      },
+      {
+        q: "Er skylt að halda stafræna sjúkraskrá?",
+        a: "Já. Samkvæmt lögum nr. 81/2025, sem breyttu lögum um sjúkraskrár nr. 55/2009, ber öllum veitendum heilbrigðisþjónustu að færa sjúkraskrá í stafrænt sjúkraskrárkerfi frá 1. desember 2026. Þess vegna eru margar stofur að velja kerfi núna.",
       },
       {
         q: "Fyrir hverja er Leviosa?",
-        a: "Fyrir einkareknar stofur og starfsfólk þeirra: stjórnendur, móttöku og lækna, sálfræðinga og annað heilbrigðisstarfsfólk. Sjúklingar nota Mínar síður til að bóka tíma og fylla út spurningalista.",
+        a: "Fyrir einkareknar læknastofur, sérfræðistofur, sálfræðistofur og sjálfstætt starfandi heilbrigðisstarfsfólk: stjórnendur, móttöku, lækna og sálfræðinga. Sjúklingar nota Mínar síður til að bóka tíma og fylla út spurningalista.",
       },
       {
-        q: "Tengist Leviosa Sjúkratryggingum Íslands?",
-        a: "Já. Reikningar og kröfur til Sjúkratrygginga verða til úr heimsókninni. Leviosa tengist einnig Þjóðskrá, landskerfum heilbrigðisþjónustu og rafrænum skilríkjum.",
+        q: "Hvernig sendi ég reikninga rafrænt til Sjúkratrygginga?",
+        a: "Í Leviosa verða reikningurinn og krafan til Sjúkratrygginga Íslands til úr heimsókninni og fara rafrænt um leið og tímanum lýkur. Leviosa tengist einnig Þjóðskrá, landskerfum heilbrigðisþjónustu og rafrænum skilríkjum.",
       },
       {
-        q: "Af hverju eru stofur að skipta um kerfi núna?",
-        a: "Rafræn sjúkraskrá er skylda frá desember 2026, svo margar stofur eru að velja kerfi. Í kynningu förum við yfir ykkar vinnuflæði og hvernig skiptin ganga fyrir sig.",
-      },
-      {
-        q: "Hvernig sé ég kerfið?",
-        a: "Bókaðu kynningu. Það tekur þrjú stutt skref og við sýnum dagatalið, reikningana og kröfurnar eins og þau myndu líta út fyrir ykkar stofu.",
+        q: "Hvernig byrja ég að nota Leviosa?",
+        a: "Byrjaðu á að bóka kynningu. Það tekur þrjú stutt skref og við sýnum dagatalið, reikningana og kröfurnar eins og þau myndu líta út fyrir ykkar stofu, og förum yfir hvernig skiptin ganga fyrir sig.",
       },
       {
         q: "Ég er sjúklingur. Hvert fer ég?",
@@ -77,8 +81,8 @@ export const is = {
     patients: "Fyrir sjúklinga",
   },
   hero: {
-    title: "Sjúkraskrár- og stofukerfi fyrir einkareknar læknastofur",
-    lead: "Tímabókanir, sjúkraskrá, reikningagerð og rafræn samskipti við Sjúkratryggingar. Allt á einum stað, hannað af heilbrigðisstarfsfólki.",
+    title: "Sjúkraskrárkerfi fyrir einkareknar læknastofur",
+    lead: "Rafræn sjúkraskrá, tímabókanir á netinu, reikningagerð og rafrænar kröfur til Sjúkratrygginga í einu skýjakerfi. Hannað af heilbrigðisstarfsfólki.",
     secondary: "Sjá daginn á stofunni",
     patientHint: "Ertu sjúklingur?",
     patientLink: "Bókaðu tíma eða skráðu þig inn á Mínar síður",
@@ -126,21 +130,26 @@ export const is = {
     announceDone: "Tíma lokið. Reikningur stofnaður og krafa send til Sjúkratrygginga.",
   },
   mandate: {
-    title: "Rafræn sjúkraskrá er skylda frá desember 2026",
-    body: "Margar stofur eru nú að velja kerfi. Í kynningu förum við yfir ykkar vinnuflæði: dagatal, reikninga, kröfur til Sjúkratrygginga og hvernig skiptin ganga fyrir sig.",
+    title: "Stafræn sjúkraskrá er skylda frá 1. desember 2026",
+    body: "Lög nr. 81/2025 skylda alla veitendur heilbrigðisþjónustu til að nota stafrænt sjúkraskrárkerfi. Í kynningu förum við yfir ykkar vinnuflæði: dagatal, reikninga, kröfur til Sjúkratrygginga og hvernig skiptin ganga fyrir sig.",
     cta: "Bóka kynningu fyrir stofuna",
   },
   partners: {
     title: "Samstarfsaðilar og bakhjarlar",
-    lead: "Íslenskt fyrirtæki, stofnað 2019 og að hluta í eigu yfir 60 heilbrigðisstarfsmanna.",
-    groups: { funding: "Fjármögnun og hraðall", healthcare: "Heilbrigðisstofnanir" },
-    names: {
+    lead: "Studd af íslenskum sjóðum og hröðlum, ásamt íslenskum heilbrigðisstofnunum.",
+    groups: { funding: "Fjármögnun og hraðall", healthcare: "Heilbrigðisstofnun" },
+    short: {
       startupReykjavik: "Startup Reykjavík",
-      rannis: "Rannís, Rannsóknamiðstöð Íslands",
+      rannis: "Rannís",
       tdf: "Tækniþróunarsjóður",
-      landspitali: "Landspítali, háskólasjúkrahús",
+      landspitali: "Landspítali",
       hsu: "Heilbrigðisstofnun Suðurlands",
     },
+    facts: [
+      "Stofnað á Íslandi 2019",
+      "Að hluta í eigu yfir 60 heilbrigðisstarfsmanna",
+      "Tengt Sjúkratryggingum Íslands",
+    ],
   },
   roles: {
     title: "Eitt kerfi, fjögur sjónarhorn",
@@ -151,9 +160,9 @@ export const is = {
         label: "Stjórnendur",
         heading: "Yfirsýn yfir rekstur stofunnar",
         points: [
-          "Reikningagerð og rafrænar kröfur til Sjúkratrygginga",
+          "Reikningagerð og rafrænt uppgjör við Sjúkratryggingar Íslands",
           "Sjálfvirkar áminningar sem fækka fjarvistum",
-          "Allar einingar í einu skýjakerfi, á vefslóð stofunnar",
+          "Rekstrarkerfi stofunnar og sjúkraskrá í einni skýjalausn, á vefslóð stofunnar",
           "Tengingar við landskerfi heilbrigðisþjónustu, Þjóðskrá og rafræn skilríki",
         ],
       },
@@ -162,7 +171,7 @@ export const is = {
         label: "Móttaka",
         heading: "Dagatalið í miðjunni",
         points: [
-          "Tímabókanir á netinu sem skila sér beint í dagatalið",
+          "Tímabókanir á netinu og sjálfsbókun sem skila sér beint í dagatalið",
           "Innritunarstandur í móttöku styttir biðröðina",
           "Lyfseðlabeiðnir og fyrirspurnir á einum stað",
           "Reikningur tilbúinn um leið og tímanum lýkur",
@@ -173,8 +182,8 @@ export const is = {
         label: "Læknar og sálfræðingar",
         heading: "Minni skráning, meiri tími með sjúklingum",
         points: [
-          "Sjúkraskrá með sniðmátum og snjallri virkni",
-          "Spurningalistar fyrir tíma, svörin bíða í skránni",
+          "Klínísk skráning í rafræna sjúkraskrá, með sniðmátum og snjallri virkni",
+          "Rafrænir spurningalistar og forskráning fyrir tíma, svörin bíða í sjúkraskránni",
           "Rafrænir lyfseðlar og beiðnir um rannsóknir og myndgreiningu",
           "Samskipti við annað heilbrigðisstarfsfólk",
         ],
@@ -182,7 +191,7 @@ export const is = {
       {
         id: "patients",
         label: "Sjúklingar",
-        heading: "Mínar síður fyrir sjúklinga",
+        heading: "Mínar síður: sjúklingagátt stofunnar",
         points: [
           "Tímar, skilaboð og reikningar á einum stað",
           "Skjöl og rafræn undirritun",
@@ -274,7 +283,6 @@ export const is = {
     ],
     press: {
       title: "Í fjölmiðlum",
-      lead: "Umfjöllun um Leviosa í íslenskum og erlendum miðlum. Smelltu til að lesa upprunalegu greinina.",
       kinds: { news: "Frétt", opinion: "Skoðun", video: "Myndband" },
       otherLang: { is: "Á íslensku", en: "Á ensku" },
       read: "Lesa grein",

@@ -11,13 +11,17 @@ import { siteUrl } from "@/lib/site";
  */
 export function GET() {
   const u = (path: string) => `${siteUrl}${path}`;
-  const faq = en.homeFaq.items.map((i) => `### ${i.q}\n${i.a}`).join("\n\n");
+  const qa = (items: readonly { q: string; a: string }[]) => items.map((i) => `### ${i.q}\n${i.a}`).join("\n\n");
 
   const body = `# Leviosa
 
 > ${en.seo.home.description} Founded in 2019 by an emergency physician; more than 60 healthcare professionals are shareholders. Icelandic is the primary language of the site; every page also exists in English.
 
-Leviosa (Leviosa ehf.) is an Icelandic healthtech company. Its cloud system covers booking, electronic health records, invoicing, electronic claims to Icelandic Health Insurance (Sjúkratryggingar Íslands) and a patient portal (Mínar síður). Digital patient records are mandatory in Iceland from December 2026.
+Leviosa (Leviosa ehf.) is an Icelandic healthtech company. Its cloud-based EHR and practice management system covers online appointment booking, electronic health records with clinical documentation templates, digital questionnaires, e-prescriptions, invoicing, electronic claims to Icelandic Health Insurance (Sjúkratryggingar Íslands) and a patient portal (Mínar síður). It is for private medical clinics, specialist clinics, psychology practices and independent healthcare practitioners in Iceland.
+
+Digital medical records are mandatory in Iceland from 1 December 2026: Act No. 81/2025 amended the Medical Records Act No. 55/2009 so that every healthcare provider must keep records in a digital medical record system.
+
+Á íslensku: ${is.homeFaq.items[1].a}
 
 ## Pages (English)
 - [Home](${u("/en")}): ${en.seo.home.description}
@@ -41,7 +45,10 @@ ${en.aboutPage.people.map((p) => `- ${p.name}, ${p.role}: ${p.bio}`).join("\n")}
 ${press.map((p) => `- [${p.title}](${p.url}) (${p.publisher}${p.year ? `, ${p.year}` : ""}${p.lang === "is" ? ", in Icelandic" : ""})`).join("\n")}
 
 ## Common questions
-${faq}
+${qa(en.homeFaq.items)}
+
+## Algengar spurningar (íslenska)
+${qa(is.homeFaq.items)}
 
 ## Contact
 - Email: info@leviosa.is

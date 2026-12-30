@@ -9,6 +9,7 @@ an About and team page, a three-step *Request a demo* flow and a design system p
 - **SEO and AEO:** `/sitemap.xml` (every public page in both languages, with hreflang), `/robots.txt` (blocks the
   internal design system page) and `/llms.txt` (a plain-text summary for AI assistants, built from the site copy).
   Absolute URLs use `NEXT_PUBLIC_SITE_URL`, or the production domain automatically on Vercel.
+  Keywords from the competitor research, and where each one is used (or why not): [`docs/SEO-KEYWORDS.md`](docs/SEO-KEYWORDS.md).
 
 ## 1. Install and run
 
@@ -142,19 +143,21 @@ brief explicitly forbids invented stats.
   pause control. I tried a floating Pause animation button and removed it, because it added clutter on every screen.
   Visitors who set reduced motion in their system get no movement. A full build should add a pause control in the
   footer, or limit the drift to a few cycles.
-- **Partners and supporters band** ([`PartnerBand`](src/components/site/PartnerBand.tsx)), under the hero and on the
-  About page. Today's site shows these five logos as tiny white marks on violet in the footer, with alt text
-  "Company 1–5" (audit 1.3). The redesign puts them where a buyer asks "is this company real?", at a readable size,
-  each with its full name as its accessible name. The files from leviosa.is are white-only SVGs, so they are drawn as
+- **Partners and supporters band** ([`PartnerBand`](src/components/site/PartnerBand.tsx)), under the hero on Home
+  only. Today's site shows these five logos as tiny white marks on violet in the footer, with alt text
+  "Company 1–5" (audit 1.3). The redesign puts them where a buyer asks "is this company real?": a bordered grid of
+  five cells (logo, name and what the organisation is) that tiles 2/3/5 across, with a strip of verified facts under
+  it (founded 2019, owned in part by 60+ clinicians, connected to Icelandic Health Insurance). The visible caption
+  names each organisation, so the logo itself is decorative. The files from leviosa.is are white-only SVGs, so they are drawn as
   CSS masks and painted in the ink colour. They are grouped by what each organisation *is* (funding and acceleration,
   healthcare institutions), not by an unverified relationship, and are deliberately not called "certifications":
   none of them certify software.
 - **In the media** ([`press.ts`](src/content/press.ts), [`PressList`](src/components/site/PressList.tsx)): the 8 press
-  items from leviosa.is (Viðskiptablaðið, Northstack, EU-Startups, Vísir, Viðskiptaráð, Læknablaðið), on the About page
-  and the first three on Home with their photos (as on leviosa.is). Each card links to the original article. Headlines and excerpts stay in the language
+  items from leviosa.is (Viðskiptablaðið, Northstack, EU-Startups, Vísir, Viðskiptaráð, Læknablaðið). The first three
+  are shown on Home with their photos (as on leviosa.is); all 8 are listed in `/llms.txt`. Each card links to the original article. Headlines and excerpts stay in the language
   they were published in, and carry `lang` so screen readers pronounce them correctly. Years are shown only where the
   source states one. Independent coverage is the strongest proof a buyer, or an AI assistant, can check, so it is also
-  in the structured data (an ItemList of news articles) and in `/llms.txt`. Fixed on the way: leviosa.is's
+  in the structured data on Home (an ItemList of the three news articles shown) and in `/llms.txt`. Fixed on the way: leviosa.is's
   "400 healthcare workeres" typo.
 - **Search and AI answers (SEO/AEO).** leviosa.is is English only, repeats one description on every page, has no
   robots.txt, a sitemap whose only entry is a "todo" note, and no canonical, hreflang, share tags or structured data.
@@ -225,7 +228,7 @@ I used Claude Code (Claude Opus) as a pair programmer throughout:
 
 - Built: Home, Log in, About and team, Demo and the Design system. Product, switching and security pages are in the sitemap only.
 - **About and team** (`src/app/[lang]/about/page.tsx`) merges leviosa.is `/story` and `/team` into one page, as the IA
-  proposes: facts, "Our story" (the 4 steps from leviosa.is/story, pinned one per scroll like the workflow, each with its own illustration: tester feedback, the clinical record, new modules, the road ahead), partners, then the same two team sections as leviosa.is/team. "The team" puts the
+  proposes: facts, "Our story" (the 4 steps from leviosa.is/story, pinned one per scroll like the workflow, each with its own illustration: tester feedback, the clinical record, new modules, the road ahead), then the same two team sections as leviosa.is/team. "The team" puts the
   group photo next to the intro, and "The people behind Leviosa" has headshot cards. Bios, photos and LinkedIn URLs
   come from the current site, nothing added. Headshots use empty alt text because the name follows immediately, and
   each LinkedIn link is named "<name> on LinkedIn" instead of a bare icon. The headshots are only 96px originals, so

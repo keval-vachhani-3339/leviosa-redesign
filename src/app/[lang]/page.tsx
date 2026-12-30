@@ -14,7 +14,7 @@ import { press } from "@/content/press";
 import { Tag } from "@/components/ui/Tag";
 import { getDict, hasLocale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
-import { faqSchema, softwareSchema } from "@/lib/schema";
+import { faqSchema, pressSchema, softwareSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 
@@ -26,6 +26,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return pageMetadata({ lang, path: "", title, description, absoluteTitle: true, imageAlt: seo.ogAlt });
 }
 
+/** The press items shown on Home (with photos); the structured data lists exactly these. */
+const homePress = press.slice(0, 3);
+
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -33,7 +36,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
-      <JsonLd data={[softwareSchema(lang, dict), faqSchema(lang, dict.homeFaq.items)]} />
+      <JsonLd data={[softwareSchema(lang, dict), faqSchema(lang, dict.homeFaq.items), pressSchema(lang, dict, homePress)]} />
       {/* Hero: what it is (in the words clinics search for), who it's for, the two actions. */}
       <div className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[44%] rounded-bl-[3rem] bg-brand-soft lg:block" />
@@ -143,13 +146,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Container>
       </Section>
 
-      {/* The three press items with photos, as on leviosa.is; the full list is on About */}
+      {/* The three press items with photos, as on leviosa.is */}
       <Section labelledBy="media-title" className="pt-0">
         <Container>
           <h2 id="media-title" className="display display-play text-[clamp(1.8rem,3vw,2.5rem)] text-ink">
             {dict.aboutPage.press.homeTitle}
           </h2>
-          <PressList items={press.slice(0, 3)} dict={dict} lang={lang} columns={3} showImages className="mt-8" />
+          <PressList items={homePress} dict={dict} lang={lang} columns={3} showImages className="mt-8" />
         </Container>
       </Section>
 

@@ -3,55 +3,59 @@ import type { Dict } from "./is";
 // English is secondary. The Dict type makes a missing or misspelled key a type error.
 export const en: Dict = {
   meta: {
-    title: "Leviosa: patient record and practice system for private clinics",
+    title: "Leviosa: EHR and practice management software for clinics in Iceland",
     description:
-      "Booking, records, invoicing and electronic claims to the health insurer in one system.",
+      "Electronic health records, online booking, invoicing and electronic claims to Icelandic Health Insurance in one cloud-based system.",
   },
   seo: {
     home: {
-      title: "Leviosa: EHR and practice management for private clinics in Iceland",
+      title: "Cloud EHR and Practice Management in Iceland | Leviosa",
       description:
-        "Electronic health records, online booking, invoicing and electronic claims to Icelandic Health Insurance in one cloud system for private clinics in Iceland.",
+        "Leviosa is a cloud-based EHR and practice management system for private clinics in Iceland: online booking, clinical notes, invoicing and electronic claims.",
     },
     about: {
-      title: "About Leviosa: our story and team",
+      title: "About Leviosa: founded by an emergency physician",
       description:
         "Leviosa was founded in 2019 by an emergency physician and is partly owned by more than 60 healthcare professionals. Read our story and meet the team.",
     },
     login: {
-      title: "Log in for clinics and patients",
+      title: "Log in for clinics and the patient portal",
       description:
         "Clinic staff: find your clinic's login page. Patients: book appointments and log in to the patient portal. Answers to common questions.",
     },
     demo: {
-      title: "Book a Leviosa demo",
+      title: "Book an EHR demo for your clinic",
       description:
         "Book a Leviosa demo for your clinic in three steps. We walk through the calendar, invoicing, claims to Icelandic Health Insurance and how switching works.",
     },
-    ogAlt: "Leviosa: patient record and practice system for private clinics",
+    ogAlt: "Leviosa: EHR and practice management for private clinics in Iceland",
   },
   homeFaq: {
     title: "Common questions",
     items: [
       {
+        q: "What is an EHR system?",
+        a: "An EHR (electronic health record) system is software where healthcare providers write and store patients' medical records. Leviosa is a cloud-based EHR that also covers booking, invoicing and a patient portal.",
+      },
+      {
         q: "What is Leviosa?",
-        a: "Leviosa is a cloud system for private clinics in Iceland: booking, electronic health records, invoicing, electronic claims to Icelandic Health Insurance and a patient portal, all in one place.",
+        a: "Leviosa is EHR and practice management software for private clinics in Iceland: online booking, electronic health records, invoicing, electronic claims to Icelandic Health Insurance and a patient portal, all in one cloud-based system.",
+      },
+      {
+        q: "Is digital record keeping mandatory in Iceland?",
+        a: "Yes. Under Act No. 81/2025, which amended the Medical Records Act No. 55/2009, every healthcare provider in Iceland must keep medical records in a digital medical record system from 1 December 2026. That is why many clinics are choosing a system now.",
       },
       {
         q: "Who is Leviosa for?",
-        a: "Private clinics and their staff: managers, reception and physicians, psychologists and other healthcare providers. Patients use the patient portal to book appointments and fill in questionnaires.",
+        a: "Private medical clinics, specialist clinics, psychology practices and independent practitioners: managers, reception, physicians and psychologists. Patients use the patient portal to book appointments and fill in questionnaires.",
       },
       {
         q: "Does Leviosa connect to Icelandic Health Insurance?",
-        a: "Yes. Invoices and claims to Icelandic Health Insurance are created from the visit. Leviosa also connects to the National Registry, national healthcare services and electronic ID.",
+        a: "Yes. The invoice and the claim to Icelandic Health Insurance (Sjúkratryggingar Íslands) are created from the visit and sent electronically when it ends. Leviosa also connects to the National Registry, national healthcare services and electronic ID.",
       },
       {
-        q: "Why are clinics switching systems now?",
-        a: "Digital patient records are mandatory from December 2026, so many clinics are choosing a system. In a demo we walk through your workflow and how switching works.",
-      },
-      {
-        q: "How do I see the system?",
-        a: "Book a demo. It takes three short steps, and we show the calendar, invoicing and claims as they would look for your clinic.",
+        q: "How do I get started with Leviosa?",
+        a: "Start by booking a demo. It takes three short steps, and we show the calendar, invoicing and claims as they would look for your clinic, and walk through how switching works.",
       },
       {
         q: "I'm a patient. Where do I go?",
@@ -79,8 +83,8 @@ export const en: Dict = {
     patients: "For patients",
   },
   hero: {
-    title: "Patient record and practice system for private clinics",
-    lead: "Booking, records, invoicing and electronic claims to the health insurer. All in one place, designed by healthcare providers.",
+    title: "EHR and practice management for private clinics",
+    lead: "Electronic health records, online booking, invoicing and electronic claims to Icelandic Health Insurance in one cloud-based system. Designed by healthcare providers.",
     secondary: "See a day at the clinic",
     patientHint: "Are you a patient?",
     patientLink: "Book an appointment or log in to the patient portal",
@@ -128,21 +132,26 @@ export const en: Dict = {
     announceDone: "Visit finished. Invoice created and claim sent to the health insurer.",
   },
   mandate: {
-    title: "Digital patient records are mandatory from December 2026",
-    body: "Many clinics are choosing a system now. In a demo we walk through your workflow: calendar, invoicing, claims to the health insurer and how switching works.",
+    title: "Digital medical records are mandatory in Iceland from 1 December 2026",
+    body: "Act No. 81/2025 requires every healthcare provider to use a digital medical record system. In a demo we walk through your workflow: calendar, invoicing, claims to Icelandic Health Insurance and how switching works.",
     cta: "Book a demo for your clinic",
   },
   partners: {
     title: "Partners and supporters",
-    lead: "An Icelandic company, founded in 2019 and partly owned by more than 60 healthcare professionals.",
-    groups: { funding: "Funding and acceleration", healthcare: "Healthcare institutions" },
-    names: {
+    lead: "Backed by Icelandic funding programmes, alongside Icelandic healthcare institutions.",
+    groups: { funding: "Funding and acceleration", healthcare: "Healthcare institution" },
+    short: {
       startupReykjavik: "Startup Reykjavík",
-      rannis: "Rannís, the Icelandic Centre for Research",
+      rannis: "Rannís",
       tdf: "Technology Development Fund",
-      landspitali: "Landspítali, the National University Hospital of Iceland",
-      hsu: "Heilbrigðisstofnun Suðurlands (South Iceland Healthcare)",
+      landspitali: "Landspítali",
+      hsu: "South Iceland Healthcare",
     },
+    facts: [
+      "Founded in Iceland in 2019",
+      "Partly owned by over 60 healthcare professionals",
+      "Connected to Icelandic Health Insurance",
+    ],
   },
   roles: {
     title: "One system, four points of view",
@@ -153,9 +162,9 @@ export const en: Dict = {
         label: "Managers",
         heading: "An overview of how the clinic runs",
         points: [
-          "Invoicing and electronic claims to the health insurer",
+          "Medical billing and electronic claims to Icelandic Health Insurance",
           "Automated reminders that reduce no-shows",
-          "Every module in one cloud system, at your clinic's own address",
+          "Practice management and records in one cloud-based system, at your clinic's own address",
           "Connected to national healthcare services, the national registry and electronic ID",
         ],
       },
@@ -164,7 +173,7 @@ export const en: Dict = {
         label: "Reception",
         heading: "The calendar at the centre",
         points: [
-          "Online booking that lands straight in the calendar",
+          "Online appointment booking and patient self-booking, straight into the calendar",
           "A check-in kiosk at reception shortens the queue",
           "Prescription requests and enquiries in one place",
           "The invoice is ready as soon as the appointment ends",
@@ -175,8 +184,8 @@ export const en: Dict = {
         label: "Physicians and psychologists",
         heading: "Less documentation, more time with patients",
         points: [
-          "Clinical documentation with templates and smart features",
-          "Pre-visit questionnaires, answers waiting in the record",
+          "Clinical documentation in the electronic health record, with templates and smart features",
+          "Digital questionnaires and patient intake before the visit, answers waiting in the record",
           "Electronic prescriptions, laboratory and radiology requests",
           "Communication with other healthcare professionals",
         ],
@@ -184,7 +193,7 @@ export const en: Dict = {
       {
         id: "patients",
         label: "Patients",
-        heading: "A patient portal for patients",
+        heading: "The clinic's patient portal",
         points: [
           "Appointments, messages and invoices in one place",
           "Documents and electronic signatures",
@@ -276,7 +285,6 @@ export const en: Dict = {
     ],
     press: {
       title: "In the media",
-      lead: "Coverage of Leviosa in Icelandic and international media. Select an item to read the original.",
       kinds: { news: "News", opinion: "Opinion", video: "Video" },
       otherLang: { is: "In Icelandic", en: "In English" },
       read: "Read article",
