@@ -78,8 +78,8 @@ export function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
             </svg>
             {dict.common.login}
           </Link>
-          <LangSwitch lang={lang} label={dict.common.otherLang} className="hidden sm:inline-flex" />
-          <ButtonLink href={`/${lang}/demo`} className="ml-2 hidden sm:inline-flex">
+          <LangSwitch lang={lang} label={dict.common.otherLang} className="max-sm:hidden" />
+          <ButtonLink href={`/${lang}/demo`} className="ml-2 max-sm:hidden">
             {dict.common.bookDemo}
           </ButtonLink>
           <button
