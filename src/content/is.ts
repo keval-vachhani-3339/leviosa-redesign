@@ -281,7 +281,6 @@ export const is = {
       watch: "Horfa á myndband",
       linkLabel: "{action}: {title}, {publisher} (opnast í nýjum flipa)",
       homeTitle: "Leviosa í fjölmiðlum",
-      homeLink: "Sjá alla umfjöllun",
     },
     teamTitle: "Teymið",
     teamBody: [

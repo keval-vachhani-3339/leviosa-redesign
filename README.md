@@ -151,7 +151,7 @@ brief explicitly forbids invented stats.
   none of them certify software.
 - **In the media** ([`press.ts`](src/content/press.ts), [`PressList`](src/components/site/PressList.tsx)): the 8 press
   items from leviosa.is (Viðskiptablaðið, Northstack, EU-Startups, Vísir, Viðskiptaráð, Læknablaðið), on the About page
-  with a 4-item preview on Home. Each card links to the original article. Headlines and excerpts stay in the language
+  and the first three on Home with their photos (as on leviosa.is). Each card links to the original article. Headlines and excerpts stay in the language
   they were published in, and carry `lang` so screen readers pronounce them correctly. Years are shown only where the
   source states one. Independent coverage is the strongest proof a buyer, or an AI assistant, can check, so it is also
   in the structured data (an ItemList of news articles) and in `/llms.txt`. Fixed on the way: leviosa.is's

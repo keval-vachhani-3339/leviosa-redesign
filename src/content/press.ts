@@ -14,6 +14,8 @@ export type PressItem = {
   titleLang?: "is" | "en";
   kind: "news" | "opinion" | "video";
   year?: number;
+  /** Photo used for this article on leviosa.is (public/press), with its pixel size. */
+  image?: { src: string; width: number; height: number };
 };
 
 export const press: readonly PressItem[] = [
@@ -23,6 +25,7 @@ export const press: readonly PressItem[] = [
     excerpt:
       "Heilbrigðistæknifyrirtækið Leviosa ehf. hefur lokið fjármögnun upp á 142 milljónir króna. Þátttakendur voru núverandi hluthafar ásamt rúmlega 60 heilbrigðisstarfsfólki.",
     url: "https://vb.is/frettir/leviosa-lykur-142-milljona-fjarmognun/",
+    image: { src: "/press/vb-funding.webp", width: 384, height: 221 },
     lang: "is",
     kind: "news",
   },
@@ -32,6 +35,7 @@ export const press: readonly PressItem[] = [
     excerpt:
       "Icelandic healthtech startup Leviosa just closed a $1M pre-seed funding round, adding over 60 healthcare professionals, the majority of whom are practicing physicians.",
     url: "https://www.northstack.is/leviosa-raises-1m-pre-seed-from/",
+    image: { src: "/press/northstack-pre-seed.webp", width: 384, height: 256 },
     lang: "en",
     kind: "news",
   },
@@ -40,6 +44,7 @@ export const press: readonly PressItem[] = [
     title: "10 incredible Icelandic startups to watch in 2023",
     excerpt: "Leviosa: this healthtech startup aims to simplify the workload of healthcare professionals.",
     url: "https://www.eu-startups.com/2023/02/10-incredible-icelandic-startups-to-watch-in-2023/",
+    image: { src: "/press/eu-startups-2023.webp", width: 384, height: 227 },
     lang: "en",
     kind: "news",
     year: 2023,

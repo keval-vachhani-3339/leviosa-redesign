@@ -283,7 +283,6 @@ export const en: Dict = {
       watch: "Watch video",
       linkLabel: "{action}: {title}, {publisher} (opens in a new tab)",
       homeTitle: "Leviosa in the media",
-      homeLink: "See all coverage",
     },
     teamTitle: "The team",
     teamBody: [

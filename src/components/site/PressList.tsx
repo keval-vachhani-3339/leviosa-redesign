@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Dict, Locale } from "@/lib/i18n";
 import { fill } from "@/lib/i18n";
 import type { PressItem } from "@/content/press";
@@ -14,17 +15,45 @@ function initials(publisher: string) {
  * Press cards linking to the original articles. Headlines and excerpts carry their own `lang`, so screen readers
  * pronounce Icelandic text correctly on the English page (and the other way round).
  */
-export function PressList({ items, dict, lang, className }: { items: readonly PressItem[]; dict: Dict; lang: Locale; className?: string }) {
+export function PressList({
+  items,
+  dict,
+  lang,
+  className,
+  columns = 4,
+  showImages = false,
+}: {
+  items: readonly PressItem[];
+  dict: Dict;
+  lang: Locale;
+  className?: string;
+  columns?: 3 | 4;
+  /** Show each article's photo on top of its card (Home preview). */
+  showImages?: boolean;
+}) {
   const t = dict.aboutPage.press;
   return (
-    <ul className={cx("grid gap-5 sm:grid-cols-2 lg:grid-cols-4", className)}>
+    <ul className={cx("grid gap-5 sm:grid-cols-2", columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4", className)}>
       {items.map((item, i) => {
         const action = item.kind === "video" ? t.watch : t.read;
         return (
           <li
             key={item.url}
-            className="group relative flex flex-col rounded-card bg-white p-6 ring-1 ring-line transition-shadow duration-(--duration-base) focus-within:ring-2 focus-within:ring-brand hover:shadow-[0_20px_40px_-28px_rgb(55_10_158/0.45)]"
+            className="group relative flex flex-col overflow-hidden rounded-card bg-white p-6 ring-1 ring-line transition-shadow duration-(--duration-base) focus-within:ring-2 focus-within:ring-brand hover:shadow-[0_20px_40px_-28px_rgb(55_10_158/0.45)]"
           >
+            {showImages && item.image ? (
+              // Decorative: the headline and the link name say what the article is
+              <div className="-mx-6 -mt-6 mb-6 aspect-[16/9] overflow-hidden bg-paper">
+                <Image
+                  src={item.image.src}
+                  alt=""
+                  width={item.image.width}
+                  height={item.image.height}
+                  sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                  className="size-full object-cover transition-transform duration-(--duration-base) ease-(--ease-out-soft) group-hover:scale-[1.03]"
+                />
+              </div>
+            ) : null}
             <div className="flex items-center gap-3">
               <span aria-hidden="true" className={cx("grid size-10 shrink-0 place-items-center rounded-xl font-display text-sm font-semibold", tones[i % tones.length])}>
                 {initials(item.publisher)}
