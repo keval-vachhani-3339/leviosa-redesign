@@ -6,6 +6,9 @@ an About and team page, a three-step *Request a demo* flow and a design system p
 - **Audit:** [`docs/AUDIT.md`](docs/AUDIT.md)
 - **Sitemap and IA:** [`docs/INFORMATION-ARCHITECTURE.md`](docs/INFORMATION-ARCHITECTURE.md)
 - **Design system:** `/is/design-system`, an internal page: not linked from the site and marked `noindex`, so reach it by URL (tokens in [`src/app/globals.css`](src/app/globals.css), components in [`src/components/ui`](src/components/ui))
+- **SEO:** `/sitemap.xml` (every public page in Icelandic and English, with hreflang alternates) and `/robots.txt`
+  (blocks the internal design system page). Absolute URLs use `NEXT_PUBLIC_SITE_URL`, or the production domain
+  automatically on Vercel.
 
 ## 1. Install and run
 

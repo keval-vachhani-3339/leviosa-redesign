@@ -3,6 +3,7 @@ import { Fraunces, Schibsted_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
+import { siteUrl } from "@/lib/site";
 import { getDict, hasLocale, locales } from "@/lib/i18n";
 import "../globals.css";
 
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   return {
     title: { default: dict.meta.title, template: `%s | Leviosa` },
     description: dict.meta.description,
+    metadataBase: new URL(siteUrl),
     alternates: { languages: { is: "/is", en: "/en" } },
   };
 }
