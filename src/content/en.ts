@@ -252,6 +252,8 @@ export const en: Dict = {
     body: "Tell us about your clinic and we'll show the calendar, invoicing and claims as they would look for you.",
   },
   footer: {
+    follow: "Follow us",
+    social: "Leviosa on {network} (opens in a new tab)",
     product: "For clinics",
     patients: "For patients",
     company: "Company",

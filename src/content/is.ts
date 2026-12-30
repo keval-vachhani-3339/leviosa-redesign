@@ -250,6 +250,8 @@ export const is = {
     body: "Segðu okkur frá stofunni og við sýnum dagatal, reikninga og kröfur eins og þær myndu líta út hjá ykkur.",
   },
   footer: {
+    follow: "Fylgdu okkur",
+    social: "Leviosa á {network} (opnast í nýjum flipa)",
     product: "Fyrir stofur",
     patients: "Fyrir sjúklinga",
     company: "Fyrirtækið",
